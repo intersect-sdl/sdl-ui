@@ -1,0 +1,44 @@
+<script module>
+	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import Sample from './Sample.svelte';
+	import { fn } from '@storybook/test';
+
+	// More on how to set up stories at: https://storybook.js.org/docs/writing-stories
+	const { Story } = defineMeta({
+		title: 'ACL/Sample',
+		component: Sample,
+		tags: ['autodocs'],
+		args: {},
+        parameters: {
+			sveltekit_experimental: {
+				stores: {
+					page: {
+						data: {
+                            sample: {
+                                id: "a38ab982-22ae-464d-9a58-9af176c13cc5",
+                                title: "NCTO_5pctNa_20230526",
+                                description: "Data fo sample NCTO_5pctNa_20230526",
+                                analysis_data: [
+                                    {
+                                        id: "",
+                                        title: "",
+                                        description: "",
+                                        type: "XRD"
+                                    }
+                                ]
+                            }
+						}
+					},
+					navigating: {
+						route: {
+							id: '/repository/sample/a38ab982-22ae-464d-9a58-9af176c13cc5'
+						}
+					},
+					update: false
+				}
+			}
+        }
+	});
+</script>
+
+<Story name="Default" />

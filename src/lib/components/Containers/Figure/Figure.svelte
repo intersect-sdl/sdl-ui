@@ -1,0 +1,8 @@
+<script lang="ts">
+    let props = $props();
+</script>
+
+<figure>
+  <img src="/media/cc0-images/elephant-660-480.jpg" alt="Elephant at sunset" />
+  <figcaption>An elephant at sunset</figcaption>
+</figure>

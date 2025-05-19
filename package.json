@@ -1,0 +1,126 @@
+{
+  "name": "@sdl/ui",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && npm run prepack",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "prepack": "svelte-kit sync && svelte-package && publint",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/**/*.spec.*"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "svelte": "./dist/components/index.js"
+    },
+    "./components/DataCatalog": {
+      "types": "./dist/components/DataCatalog/index.d.ts",
+      "svelte": "./dist/components/DataCatalog/index.js"
+    },
+    "./components/DataCatalog/DataCatalogs": {
+      "types": "./dist/components/DataCatalog/DataCatalogs.svelte.d.ts",
+      "svelte": "./dist/components/DataCatalog/DataCatalogs.svelte"
+    },
+    "./components/Header": {
+      "types": "./dist/components/Header/Header.svelte.d.ts",
+      "svelte": "./dist/components/Header/Header.svelte"
+    },
+    "./components/TGA_MS": {
+      "types": "./dist/components/TGA_MS/index.d.ts",
+      "svelte": "./dist/components/TGA_MS/index.js"
+    },
+    "./components/TGA_MS/MassSpectrumResult": {
+      "types": "./dist/components/TGA_MS/MassSpectrumResult.svelte.d.ts",
+      "svelte": "./dist/components/TGA_MS/MassSpectrumResult.svelte"
+    },
+    "./components/Workspace": {
+      "types": "./dist/components/Workspace/index.d.ts",
+      "svelte": "./dist/components/Workspace/index.js"
+    },
+    "./components/Workspace/Workspace": {
+      "types": "./dist/components/Workspace/Workspace.svelte.d.ts",
+      "svelte": "./dist/components/Workspace/Workspace.svelte"
+    },
+    "./components/Workspace/WorkspaceNavigation": {
+      "types": "./dist/components/Workspace/WorkspaceNavigation.svelte.d.ts",
+      "svelte": "./dist/components/Workspace/WorkspaceNavigation.svelte"
+    },
+    "./components/XRDResult": {
+      "types": "./dist/components/XRDResult/index.d.ts",
+      "svelte": "./dist/components/XRDResult/index.js"
+    },
+    "./components/XRDResult/XRDResult": {
+      "types": "./dist/components/XRDResult/XRDResult.svelte.d.ts",
+      "svelte": "./dist/components/XRDResult/XRDResult.svelte"
+    }
+  },
+  "peerDependencies": {
+    "@sveltejs/kit": "^2.21.0",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "^3.2.6",
+    "@storybook/addon-essentials": "^8.6.14",
+    "@storybook/addon-svelte-csf": "^5.0.0",
+    "@storybook/blocks": "^8.6.14",
+    "@storybook/experimental-addon-test": "^8.6.14",
+    "@storybook/svelte": "^8.6.14",
+    "@storybook/sveltekit": "^8.6.14",
+    "@storybook/test": "^8.6.14",
+    "@sveltejs/adapter-auto": "^6.0.1",
+    "@sveltejs/kit": "^2.21.0",
+    "@sveltejs/package": "^2.3.11",
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@types/node": "^22.15.18",
+    "@vitest/browser": "^3.1.3",
+    "@vitest/coverage-v8": "^3.1.3",
+    "jwt-decode": "^4.0.0",
+    "playwright": "^1.52.0",
+    "postcss": "^8.5.3",
+    "publint": "^0.3.12",
+    "storybook": "^8.6.14",
+    "svelte": "^5.30.1",
+    "svelte-check": "^4.2.1",
+    "typescript": "^5.8.3",
+    "uuid": "^10.0.0",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  },
+  "keywords": [
+    "svelte"
+  ],
+  "dependencies": {
+    "echarts": "^5.6.0",
+    "eslint": "^9.27.0",
+    "flowbite-svelte": "^0.47.4",
+    "keycloak-js": "^25.0.6",
+    "prosemirror-commands": "^1.7.1",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.1",
+    "prosemirror-state": "^1.4.3",
+    "prosemirror-view": "^1.39.3",
+    "rdflib": "^2.2.37",
+    "svelte-collapse": "^0.1.4",
+    "tailwind-merge": "^3.3.0",
+    "xml2js": "^0.6.2"
+  }
+}
