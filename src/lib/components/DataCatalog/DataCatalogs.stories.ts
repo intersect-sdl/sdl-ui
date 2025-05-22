@@ -15,5 +15,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: {
+    subject_uri: "http://acl.intersect.ornl.gov/dms/drs/",
+  },
+};
 

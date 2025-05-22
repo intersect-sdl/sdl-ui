@@ -1,6 +1,9 @@
 <script lang="ts">
-	import type { ICatalog as Catalog } from './DCAT/Catalog';
-	export let catalog: Catalog;
+	import type { ICatalog } from '../../types/dcat/Catalog';
+	let { catalog } : { catalog: ICatalog }= $props();
+
+	import Catalog from './DataCatalog.svelte'
+	import Dataset from './Dataset.svelte';
 </script>
 
 <div>
@@ -12,11 +15,11 @@
 	<ul>
 		{#if catalog.catalog}
 			{#each catalog.catalog as c}
-				<li><svelte:self catalog={c} /></li>
+				<li><Catalog catalog={c} /></li>
 			{/each}
 		{/if}
 		{#each catalog.dataset as dataset}
-			<li>{dataset.title[0].value}</li>
+			<li><Dataset dataset={dataset} /></li>
 		{/each}
 	</ul>
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { DataService } from './DCAT/DataService'
+    import { DataService } from '../../types/dcat/DataService'
 
 export let ds: DataService;
 

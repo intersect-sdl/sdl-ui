@@ -1,5 +1,6 @@
 <script lang="ts">
-    export let item: string;
+    let { dataset } = $props();
 </script>
 
-{item}
+<strong>{dataset['@id']}</strong>
+— {dataset}
