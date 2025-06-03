@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [svelte()],
   resolve: {
     alias: {
-      $ui: path.resolve(__dirname, './src/lib'),
       $lib: path.resolve(__dirname, './src/lib'),
+      '@sdl/rdf': path.resolve("../rdf/src")
     }
   },
   build: {
@@ -17,7 +17,7 @@ export default defineConfig({
       entry: path.resolve(__dirname, './src/lib/index.ts'),
       name: 'UIComponents',
       formats: ['es', 'cjs'],
-      fileName: (format) => `ui.${format}.js`
+      fileName: (format) => `ui.${format}.js`,
     },
     rollupOptions: {
       external: ['svelte', 'svelte/internal'],

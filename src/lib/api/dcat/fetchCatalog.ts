@@ -1,13 +1,18 @@
 import { graph, Namespace, NamedNode, IndexedFormula, parse } from "rdflib";
-import { Catalog } from "$lib/models/dcat/Catalog";
-import { Dataset } from "$lib/models/dcat/Dataset";
+import { Catalog, Dataset } from "@sdl/rdf/vocab/dcat";
 import { getLiterals } from "$lib/utils/rdflib";
+
+import { dcat } from '@sdl/rdf/vocab'
+
+
 
 const DCAT = Namespace("http://www.w3.org/ns/dcat#");
 const DCT = Namespace("http://purl.org/dc/terms/");
 const RDF = Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#");
 
 export async function fetchCatalog(): Promise<Catalog> {
+
+  console.log(dcat)
   const store: IndexedFormula = graph();
 
   let uri = "http://localhost:8000/";

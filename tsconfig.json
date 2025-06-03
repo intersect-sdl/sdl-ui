@@ -6,7 +6,7 @@
     "declarationMap": true,
     "outDir": "dist"
   },
-  "include": ["src/lib"], // set inlude option here to specify the source directory,
+  "include": ["src/**/*.ts"], // set inlude option here to specify the source directory,
 	"exclude": [
     "./src/**/*.stories.ts"
   ]
