@@ -6,27 +6,26 @@ export default defineConfig({
   plugins: [svelte()],
   resolve: {
     alias: {
-      $lib: path.resolve(__dirname, './src/lib'),
-      '@sdl/rdf': path.resolve("../rdf/src")
-    }
+      $lib: path.resolve(__dirname, "./src"),
+    },
   },
   build: {
-    target: 'esnext',
-    outDir: 'dist',
+    target: "esnext",
+    outDir: "dist",
     lib: {
-      entry: path.resolve(__dirname, './src/lib/index.ts'),
-      name: 'UIComponents',
-      formats: ['es', 'cjs'],
+      entry: path.resolve(__dirname, "./src/index.ts"),
+      name: "ui",
+      formats: ["es", "cjs"],
       fileName: (format) => `ui.${format}.js`,
     },
     rollupOptions: {
-      external: ['svelte', 'svelte/internal'],
+      external: ["svelte", "svelte/internal"],
       output: {
         globals: {
-          svelte: 'svelte'
-        }
-      }
+          svelte: "svelte",
+        },
+      },
     },
-    emptyOutDir: true
-  }
+    emptyOutDir: true,
+  },
 });

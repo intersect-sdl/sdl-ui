@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && npm run prepack",
+    "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "prepack": "svelte-kit sync && svelte-package && publint",
@@ -23,65 +23,11 @@
   "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "type": "module",
+  "main": "src/lib/index.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "svelte": "./dist/index.ts"
-    },
-    "./api/": {
-      "types": "./dist/api/index.d.ts",
-      "svelte": "./dist/api/index.js"
-    },
-    "./api/dcat": {
-      "types": "./dist/api/dcat/index.d.ts",
-      "svelte": "./dist/api/dcat/index.js"
-    },
-    "./components": {
-      "types": "./dist/components/index.d.ts",
-      "svelte": "./dist/components/index.js"
-    },
-    "./components/DataCatalog": {
-      "types": "./dist/components/DataCatalog/index.d.ts",
-      "svelte": "./dist/components/DataCatalog/index.js"
-    },
-    "./components/DataCatalog/DataCatalogs": {
-      "types": "./dist/components/DataCatalog/DataCatalogs.svelte.d.ts",
-      "svelte": "./dist/components/DataCatalog/DataCatalogs.svelte"
-    },
-    "./components/Header": {
-      "types": "./dist/components/Header/Header.svelte.d.ts",
-      "svelte": "./dist/components/Header/Header.svelte"
-    },
-    "./components/TGA_MS": {
-      "types": "./dist/components/TGA_MS/index.d.ts",
-      "svelte": "./dist/components/TGA_MS/index.js"
-    },
-    "./components/TGA_MS/MassSpectrumResult": {
-      "types": "./dist/components/TGA_MS/MassSpectrumResult.svelte.d.ts",
-      "svelte": "./dist/components/TGA_MS/MassSpectrumResult.svelte"
-    },
-    "./components/Workspace": {
-      "types": "./dist/components/Workspace/index.d.ts",
-      "svelte": "./dist/components/Workspace/index.js"
-    },
-    "./components/Workspace/Workspace": {
-      "types": "./dist/components/Workspace/Workspace.svelte.d.ts",
-      "svelte": "./dist/components/Workspace/Workspace.svelte"
-    },
-    "./components/Workspace/WorkspaceNavigation": {
-      "types": "./dist/components/Workspace/WorkspaceNavigation.svelte.d.ts",
-      "svelte": "./dist/components/Workspace/WorkspaceNavigation.svelte"
-    },
-    "./components/XRDResult": {
-      "types": "./dist/components/XRDResult/index.d.ts",
-      "svelte": "./dist/components/XRDResult/index.js"
-    },
-    "./components/XRDResult/XRDResult": {
-      "types": "./dist/components/XRDResult/XRDResult.svelte.d.ts",
-      "svelte": "./dist/components/XRDResult/XRDResult.svelte"
-    },
-    "./utils/": {
-      "types": "./dist/utils/index.d.ts"
     }
   },
   "peerDependencies": {
@@ -120,7 +66,6 @@
     "svelte"
   ],
   "dependencies": {
-    "@sdl/rdf": "link:../rdf",
     "echarts": "^5.6.0",
     "eslint": "^9.27.0",
     "flowbite-svelte": "^0.47.4",
@@ -133,6 +78,7 @@
     "rdflib": "^2.2.37",
     "svelte-collapse": "^0.1.4",
     "tailwind-merge": "^3.3.0",
-    "xml2js": "^0.6.2"
+    "xml2js": "^0.6.2",
+    "@sdl/rdf": "workspace:*"
   }
 }

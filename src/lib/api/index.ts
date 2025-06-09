@@ -1,1 +1,0 @@
-export * as dcat from "./dcat";

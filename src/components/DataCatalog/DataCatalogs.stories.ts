@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
-import { within, userEvent, expect, waitFor } from '@storybook/test';
 
+import { Catalog } from '@sdl/rdf/vocab/dcat'
 import DataCatalogs from './DataCatalogs.svelte';
+
+import aclRDF from "./repositories.ttl?raw";
+
 
 const meta = {
 	title: 'Application/DataCatalogs',
@@ -15,9 +18,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const file = new File([aclRDF], "repositories.ttl?", { type: "text/turtle" });
+
+console.log ("file: ", file)
+
+const catalog = Catalog.fromFile("http://acl.intersect.ornl.gov/dms/drs/", file);
+console.log("catalog: ", catalog);
+
 export const Default: Story = {
   args: {
-    subject_uri: "http://acl.intersect.ornl.gov/dms/drs/",
+    catalogPromise: catalog,
   },
 };
 
