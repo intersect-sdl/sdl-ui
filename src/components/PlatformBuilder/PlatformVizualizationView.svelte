@@ -1,12 +1,9 @@
 <!-- lib/components/PlatformBuilder/PlatformView.svelte -->
 <script lang="ts">
     import type { SosaPlatform } from '@sdl/rdf/vocab/ssn'
+  import { color } from 'echarts/core';
     export let platform: SosaPlatform;
   </script>
-  
-  <style>
-    /* same styling as before */
-  </style>
   
   <h2>{platform.label}</h2>
   
@@ -27,3 +24,38 @@
   {:else}
     <p>No subsystems found.</p>
   {/if}
+
+  <style lang="postcss">
+  .svg-container {
+    width: 100%;
+    height: 300px;
+    overflow: visible;
+    border: 1px solid #ccc;
+    margin-top: 1rem;
+  }
+
+  .platform-box {
+    fill: #6c5ce7;
+    stroke: #341f97;
+    stroke-width: 2;
+    rx: 10;
+  }
+
+  .subsystem-box {
+    fill: #a29bfe;
+    stroke: #2d3436;
+    stroke-width: 1;
+    rx: 5;
+  }
+
+  text {
+    font-size: 14px;
+    fill: #fff;
+    pointer-events: none;
+  }
+
+  line {
+    stroke: #2d3436;
+    stroke-width: 2;
+  }
+  </style>

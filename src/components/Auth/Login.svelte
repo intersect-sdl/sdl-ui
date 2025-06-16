@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Button from '../Button/Button.svelte';
+    import { Button } from "flowbite-svelte";;
     import { onMount } from 'svelte';
     import { authStore } from '$lib/components/Auth/Auth.store';
     import AuthGuard from '$lib/components/Auth/AuthGuard.svelte';

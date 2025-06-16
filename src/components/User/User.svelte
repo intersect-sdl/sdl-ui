@@ -11,7 +11,7 @@
     }
 
 	let { data, idToken, accessToken, refreshToken }: { data: User, idToken: string, accessToken: string, refreshToken: string } = $props();
-	import Button from '$lib/components/Button/Button.svelte';
+	import { Button } from "flowbite-svelte";
 	import { jwtDecode } from 'jwt-decode';
 	import { onMount } from 'svelte';
 

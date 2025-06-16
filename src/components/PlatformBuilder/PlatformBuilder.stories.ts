@@ -1,6 +1,7 @@
 import SSNPlatformBuilder from "$lib/components/PlatformBuilder/PlatformBuilder.svelte";
 import type { Meta, StoryObj } from "@storybook/svelte";
 
+
 const meta: Meta<SSNPlatformBuilder> = {
   title: "SDL/Platform Builder",
   component: SSNPlatformBuilder,
