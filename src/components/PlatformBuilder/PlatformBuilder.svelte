@@ -1,8 +1,11 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { writable } from "svelte/store";
+  //import { onMount } from "svelte";
+  //import { writable } from "svelte/store";
   import { Button, Label, Input, Textarea } from 'flowbite-svelte'
-  import type { AnyARecord } from "dns";
+  //import type { AnyARecord } from "dns";
+
+  import ResourceHeader from '$lib/components/Resource/ResourceHeader.svelte';
+  import ResourceDetail from '$lib/components/Resource/ResourceDetail.svelte';
 
   let { platform, systems = $bindable() }: { platform: any, systems: any[] } = $props();
 
@@ -57,6 +60,14 @@
 </script>
 
 <section class="m-4 p-4 space-y-8 platform-builder" id="platform-builder">
+  <ResourceHeader resource={platform} />
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+    <div>
+      <h2 class="font-semibold text-lg mb-2">Details</h2>
+      <ResourceDetail resource={platform} />
+    </div>
+  </div>
   <div>
     <h2 class="text-xl font-bold">Platform Metadata</h2>
     <div class="grid gap-4 md:grid-cols-3">
@@ -92,9 +103,5 @@
   </div>
 </section>
 
-<style lang="postcss">
-  @import "tailwindcss";
-  :global(html) {
-    background-color: theme(--color-gray-100);
-  }
+<style>
 </style>

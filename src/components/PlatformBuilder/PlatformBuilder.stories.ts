@@ -18,10 +18,15 @@ export const Default: Story = {
   args: {},
 };
 
+
+
 export const WithPrefilledPlatform: Story = {
   name: "Prefilled Platform Info",
   args: {
     platform: {
+      "@id": "`http://example.org/platforms/ffb309db-65fc-4f0a-b1d9-c1be4dbb6544`",
+      "@type": "sosa:Platform",
+      "rdfs:label": `Platform ffb309db-65fc-4f0a-b1d9-c1be4dbb6544`,
       name: "Test Platform",
       description: "Used for materials characterization",
       iri: "http://example.org/platforms/test",

@@ -1,4 +1,4 @@
-import PlatformView from "./PlatformView.svelte";
+import PlatformView from "./PlatformVizualizationView.svelte";
 import type { Meta, StoryObj } from "@storybook/svelte";
 
 const meta = {
