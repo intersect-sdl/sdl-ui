@@ -7,12 +7,13 @@
   import CatalogDetailView from '$lib/components/DataCatalog/views/CatalogDetailView.svelte'
 
   let { catalogPromise }: { catalogPromise: Promise<Catalog> } = $props();
-  console.log(catalogPromise)
 </script>
 
 <div xmlns:dcat="http://www.w3.org/ns/dcat#" xmlns:dcterms="http://purl.org/dc/terms/">
 {#await catalogPromise}
-  <Spinner />
+<div class="text-center size-14">
+  <Spinner size=8 />
+</div>
 {:then catalog: Catalog}
   <CatalogDetailView catalog={catalog} />
 {:catch error}

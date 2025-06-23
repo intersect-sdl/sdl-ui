@@ -1,13 +1,16 @@
 <script lang="ts">
-    import { Button, Label, Input, Textarea } from "flowbite-svelte";
-  
-    let { theme = $bindable() } = $props();
-  </script>
-  
-  <div>
-    <Label for="dcat:theme">Theme / Category</Label>
-    <Input property="dcat:theme" id="dcat:theme" type="text" bind:value={theme} class="border" />
+  import { Label, Input, Span } from "flowbite-svelte";
+
+  let property = "dcat:theme";
+  let { theme = $bindable() } = $props();
+</script>
+
+<div class="pb-2">
+  <div class="flex pb-2">
+    <Label class="grow" for={property}>Theme / Category</Label>
+    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
   </div>
-  
-  <style></style>
-  
+  <Input property={property} id={property} type="text" bind:value={theme} class="border" />
+</div>
+
+<style></style>
