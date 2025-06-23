@@ -1,44 +1,85 @@
 <script lang="ts">
+  import "$lib/components/components.css";
   import { Catalog } from "@sdl/rdf/vocab/dcat";
   let { catalog }: { catalog: Catalog } = $props();
 
-  import CatalogItemView from "./CatalogItemView.svelte";
-  import DatasetItemView from "./DatasetItemView.svelte";
+  import CatalogListView from "./CatalogListView.svelte";
+  import DatasetListView from "./DatasetListView.svelte";
+  import ThemeView from "./ThemeView.svelte";
+  import KeywordView from "./KeywordView.svelte";
+  import LandingPageView from "./LandingPageView.svelte";
+  import ServiceListView from './ServiceListView.svelte';
+  import RecourceListView from "./RecourceListView.svelte";
+
+  import {
+    DescriptionView,
+    HasPartView,
+    IdentifierView,
+    PublisherView,
+    IssuedView,
+    ModifiedView,
+    LanguageView,
+    LicenseView,
+    TypeView,
+    RelationView,
+    RightsView,
+    QualifiedRelationView,
+  } from "$lib/components/DCT";
+
+  import { HomepageView } from "$lib/components/foaf";
+  import { QualifiedAttributionView } from "$lib/components/Prov";
+
+  import ResourceHeader from "$lib/components/Resource/ResourceHeader.svelte";
+  import { Toolbar, ToolbarButton, ToolbarGroup } from "flowbite-svelte";
+  import { CirclePlusOutline, EnvelopeOutline, ImageOutline } from "flowbite-svelte-icons";
 </script>
 
-<article typeof="dcat:Catalog" about={catalog.uri}>
-  <h2 property="dct:title">{catalog.title}</h2>
-  <p property="dct:description">{catalog.description}</p>
-  {#if catalog.catalog && catalog.catalog.length > 0}
-    <h3>Catalogs</h3>
-    <ul>
-      {#each catalog.catalog as c: Catalog, i}
-        <li>
-          <CatalogItemView bind:catalog={catalog.catalog[i]} />
-        </li>
-      {/each}
-    </ul>
-  {/if}
-  {#if catalog.dataset && catalog.dataset.length > 0}
-    <h3>Datasets</h3>
-    <ul>
-      {#each catalog.dataset as dataset, i}
-        <li>
-          <DatasetItemView bind:dataset={catalog.dataset[i]} />
-        </li>
-      {/each}
-    </ul>
-  {/if}
-  {#if catalog.resource && catalog.resource.length > 0}
-    <h3>Resources</h3>
-    <ul>
-      {#each catalog.resource as resource}
-        <li>
-          <strong>{resource.uri}</strong> — {resource.title}
-        </li>
-      {/each}
-    </ul>
-  {/if}
+<article typeof="dcat:Catalog" about={catalog.uri} class="p-4">
+  <ResourceHeader resource={catalog} />
+  <h2>Catalog Details:</h2>
+  <div class="grid grid-cols-3 gap-4 border p-2">
+    <div class="col-span-2 border p-2">
+      <KeywordView bind:keyword={catalog.keyword} />
+      <DescriptionView bind:description={catalog.description} property="dcterms:description" />
+      <PublisherView bind:publisher={catalog.publisher} />
+      <HomepageView bind:homepage={catalog.homepage} />
+      <LandingPageView bind:landingPage={catalog.landingPage} />
+      <IdentifierView bind:identifier={catalog.identifier} />
+      <CatalogListView bind:catalogs={catalog.catalog} />
+      <DatasetListView datasets={catalog.dataset} />
+      <RecourceListView resources={catalog.resource} />
+      <ServiceListView bind:service={catalog.service} />
+    </div>
+    <div class="border p-2">
+      <!-- dcterms:accessRights -->
+      <!-- dcterms:conformsTo -->
+      <!-- dcat:contactPoint -->
+      <!-- dcterms:creator -->
+      <IssuedView bind:issued={catalog.issued} />
+      <ModifiedView bind:modified={catalog.modified} />
+      <LanguageView bind:modified={catalog.language} />
+      <ThemeView bind:theme={catalog.theme} />
+      <TypeView bind:type={catalog.dcttype} />
+      <RelationView bind:relation={catalog.relation} />
+      <QualifiedRelationView bind:qualifiedRelation={catalog.qualifiedRelation} />
+      <QualifiedAttributionView bind:qualifiedAttribution={catalog.qualifiedAttribution} />
+      <LicenseView bind:license={catalog.license} />
+      <RightsView bind:rights={catalog.rights} />
+      <HasPartView bind:hasPart={catalog.hasPart} />
+      <!-- odrl:hasPolicy -->
+      <!-- dcterms:isReferencedBy -->
+      <!-- dcat:previousVersion -->
+      <!-- dcat:hasVersion -->
+      <!-- dcat:hasCurrentVersion -->
+      <!-- dcterms:replaces -->
+      <!-- dcat:version -->
+      <!-- adms:versionNotes -->
+      <!-- adms:status -->
+      <!-- dcat:first -->
+      <!-- dcat:last -->
+      <!-- dcat:prev -->
+    </div>
+  </div>
 </article>
 
 <style>

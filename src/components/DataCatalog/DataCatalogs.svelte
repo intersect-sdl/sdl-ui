@@ -1,4 +1,5 @@
 <script lang="ts">
+  import "$lib/components/components.css"
   import { Catalog } from '@sdl/rdf/vocab/dcat';
 
   // ui components
@@ -9,6 +10,7 @@
   console.log(catalogPromise)
 </script>
 
+<div xmlns:dcat="http://www.w3.org/ns/dcat#" xmlns:dcterms="http://purl.org/dc/terms/">
 {#await catalogPromise}
   <Spinner />
 {:then catalog: Catalog}
@@ -17,7 +19,7 @@
   <!-- promise was rejected -->
   <p>Something went wrong: {error.message}</p>
 {/await}
-<div></div>
+</div>
 
 <style>
 </style>

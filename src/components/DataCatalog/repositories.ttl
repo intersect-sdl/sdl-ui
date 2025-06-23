@@ -75,18 +75,35 @@ dcat:Distribution rdf:type owl:Class .
 ###  http://acl.intersect.ornl.gov/dms/drs/
 : rdf:type owl:NamedIndividual ,
            dcat:Catalog ;
+          dcat:resource :sampleResource1 ;
   dcat:catalog :samplerepo ,
                :xrdrepo ;
+  dcat:dataset :sampleDataset1 ;
+  dcat:service :sampleService1 ;
   dcterms:description "Repositories for all the Data managed by the ACL data management system."@en ;
   dcterms:publisher <http://data.acl.intersect.ornl.gov> ;
-  dcterms:title "ACL Data Repositories"@en .
+  dcterms:title "ACL Data Registry"@en .
 
+:sampleResource1 rdf:type owl:NamedIndividual ,
+                      dcat:Resource ;
+                      dcterms:title "Sample Resource 1"@en ;
+                      dcterms:description "A Description for a Sample Resource"@en .
+
+:sampleDataset1 rdf:type owl:NamedIndividual ,
+                      dcat:Dataset ;
+                      dcterms:title "Sample Dataset 1"@en ;
+                      dcterms:description "A Description for a Sample Dataset"@en .
+
+:sampleService1 rdf:type owl:NamedIndividual ,
+                      dcat:Service ;
+                      dcterms:title "Sample Service 1"@en ;
+                      dcterms:description "A Description for a Sample Service"@en .
 
 ###  :samplerepo
 :samplerepo rdf:type owl:NamedIndividual ,
                        dcat:Catalog ;
               dcterms:description "Catalog of ACL samples"@en ;
-              dcterms:title "Samples Repository"@en ;
+              dcterms:title "Samples Registry"@en ;
               dcat:dataset <:samplerepo/a38ab982-22ae-464d-9a58-9af176c13cc5> ,
                            <:samplerepo/a6b9d412-d52a-4a08-88b1-0be034554e82> ,
                            <:samplerepo/ac2252f9-bdcf-4eb4-89db-6dfc0028ba19> ,
