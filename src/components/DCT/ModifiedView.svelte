@@ -1,13 +1,16 @@
 <script lang="ts">
-    import { Button, Label, Input, Textarea } from "flowbite-svelte";
-  
-    let { modified = $bindable() } = $props();
-  </script>
-  
-  <div>
-    <Label>Last Update</Label>
-    <Input property="dcterms:modified" id="dcterms:modified" type="text" bind:value={modified} class="border" />
+  import { Label, Input, Span } from "flowbite-svelte";
+
+  let property = 'dcterms:modified';
+  let { modified = $bindable() } = $props();
+</script>
+
+<div class="pb-2">
+  <div class="flex pb-2">
+    <Label class="grow" for={property}>Last Update</Label>
+    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
   </div>
-  
-  <style></style>
-  
+  <Input property={property} id={property} type="text" bind:value={modified} class="border" />
+</div>
+
+<style></style>

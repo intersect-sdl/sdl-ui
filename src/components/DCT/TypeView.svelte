@@ -1,12 +1,16 @@
 <script lang="ts">
-  import { Label, Input } from "flowbite-svelte";
+  import { Label, Input, Span } from "flowbite-svelte";
 
+  let property = 'dcterms:type';
   let { type = $bindable() } = $props();
 </script>
 
-<div>
-  <Label for="dcterms:type">Type</Label>
-  <Input property="dcterms:type" id="dcterms:type" type="text" bind:value={type} class="border" />
+<div class="pb-2">
+  <div class="flex pb-2">
+    <Label class="grow" for={property}>Type</Label>
+    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+  </div>
+  <Input {property} id={property} type="text" bind:value={type} class="border" />
 </div>
 
 <style></style>

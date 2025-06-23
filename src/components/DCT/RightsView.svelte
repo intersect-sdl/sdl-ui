@@ -1,13 +1,16 @@
 <script lang="ts">
-    import { Button, Label, Input, Textarea } from "flowbite-svelte";
-  
-    let { rights = $bindable() } = $props();
-  </script>
-  
-  <div>
-    <Label for="dcterms:rights">Rights</Label>
-    <Input property="dcterms:rights" id="dcterms:rights" relation="text" bind:value={rights} class="border" />
+  import { Label, Input, Span } from "flowbite-svelte";
+
+  let property = 'dcterms:rights';
+  let { rights = $bindable() } = $props();
+</script>
+
+<div class="pb-2">
+  <div class="flex pb-2">
+    <Label class="grow" for={property}>Rights</Label>
+    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
   </div>
-  
-  <style></style>
-  
+  <Input {property} id={property} type="text" bind:value={rights} class="border" />
+</div>
+
+<style></style>

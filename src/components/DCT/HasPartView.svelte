@@ -1,12 +1,16 @@
 <script lang="ts">
-    import { Button, Label, Input, Textarea } from "flowbite-svelte";
+    import { Label, Input, Span } from "flowbite-svelte";
   
-    let { hasPart = $bindable() } = $props();
+  let property = "dcterms:hasPart"
+  let { hasPart = $bindable() } = $props();
   </script>
   
-  <div>
-    <Label for="dcterms:hasPart">has Part</Label>
-    <Input property="dcterms:hasPart" id="dcterms:hasPart" type="text" bind:value={hasPart} class="border" />
+  <div class="pb-2">
+    <div class="flex pb-2">
+      <Label for={property} class="grow">has Part</Label>
+      <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+    </div>
+    <Input property={property} id={property} type="text" bind:value={hasPart} class="border" />
   </div>
   
   <style></style>

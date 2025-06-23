@@ -1,13 +1,17 @@
 <script lang="ts">
-    import { Button, Label, Input, Textarea } from "flowbite-svelte";
+  import { Label, Input, Span } from "flowbite-svelte";
   
-    let { license = $bindable() } = $props();
-  </script>
+  let property = 'dcterms:license';
+  let { license = $bindable() } = $props();
+</script>
   
-  <div>
-    <Label for="dcterms:license">License</Label>
-    <Input property="dcterms:license" id="dcterms:license" type="text" bind:value={license} class="border" />
+<div class="pb-2">
+  <div class="flex pb-2">
+    <Label class="grow" for={property}>Release Date</Label>
+    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
   </div>
+  <Input property={property} id={property} type="text" bind:value={license} class="border" />
+</div>
   
-  <style></style>
+<style></style>
   

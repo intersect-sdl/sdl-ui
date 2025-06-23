@@ -1,12 +1,16 @@
 <script lang="ts">
-  import { Button, Label, Input, Textarea } from "flowbite-svelte";
+  import { Label, Input, Span } from "flowbite-svelte";
 
+  let property = 'dcterms:relation';
   let { relation = $bindable() } = $props();
 </script>
 
-<div>
-  <Label for="dcterms:relation">Relation</Label>
-  <Input property="dcterms:relation" id="dcterms:relation" relation="text" bind:value={relation} class="border" />
+<div class="pb-2">
+  <div class="flex pb-2">
+    <Label class="grow" for={property}>Relation</Label>
+    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+  </div>
+  <Input {property} id={property} type="text" bind:value={relation} class="border" />
 </div>
 
 <style></style>
