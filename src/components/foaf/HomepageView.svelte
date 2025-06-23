@@ -1,12 +1,16 @@
 <script lang="ts">
-  import { Label, Input } from "flowbite-svelte";
+  import { Label, Input, Span } from "flowbite-svelte";
 
-  let { homepage = $bindable(), property = $bindable() } = $props();
+  let property = "foaf:homepage";
+  let { homepage = $bindable() } = $props();
 </script>
 
-<div>
-  <Label for="foaf:homepage">Homepage</Label>
-  <Input property="foaf:homepage" id="foaf:homepage" type="text" bind:value={homepage} class="border" />
+<div class="pb-2">
+  <div class="flex pb-2">
+    <Label class="grow" for={property}>Homepage</Label>
+    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+  </div>
+  <Input property={property} id={property} type="text" bind:value={homepage} class="border" />
 </div>
 
 <style></style>
