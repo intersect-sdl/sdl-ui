@@ -1,0 +1,78 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ssn:  <http://www.w3.org/ns/ssn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ldp:  <http://www.w3.org/ns/ldp#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix : <http://example.org/ns/systems/> .
+@base <http://example.org/ns/systems/> .
+
+# === LDP/DCAT Catalog Container ===
+: rdf:type owl:NamedIndividual , ldp:Container, dcat:Catalog ;
+    dcterms:title "Example Sensor Systems Catalog"@en ;
+    dcterms:description "Repositories for all the Data managed by the ACL data management system."@en ;
+    dcterms:publisher <http://data.acl.intersect.ornl.gov> ;
+    dcat:resource :WeatherStation01 , :SoilMonitoringUnitA .
+
+# === SYSTEM 1: WeatherStation01 ===
+:WeatherStation01 rdf:type dcat:Resource, ssn:System ;
+    dcterms:title "Weather Station 01"@en ;
+    ssn:hasSubSystem <TemperatureSensor01> ;
+    ssn:hasSubSystem <HumiditySensor01> ;
+    ssn:hasDeployment <Deployment01> .
+
+<TemperatureSensor01> a sosa:Sensor ;
+    dcterms:title "Temperature Sensor 01"@en ;
+    sosa:observes <props/AirTemperature> .
+
+<HumiditySensor01> a sosa:Sensor ;
+    dcterms:title "Humidity Sensor 01"@en ;
+    sosa:observes <props/RelativeHumidity> .
+
+<props/AirTemperature> a sosa:ObservableProperty ;
+    dcterms:title "Air Temperature"@en .
+
+<props/RelativeHumidity> a sosa:ObservableProperty ;
+    dcterms:title "Relative Humidity"@en .
+
+<Deployment01> a ssn:Deployment ;
+    ssn:deployedSystem <WeatherStation01> ;
+    ssn:deploymentLocation <sites/Site001> ;
+    dcterms:date "2024-03-01"^^xsd:date .
+
+<sites/Site001> a sosa:FeatureOfInterest ;
+    dcterms:title "Rooftop Station A"@en ;
+    foaf:based_near "Knoxville, TN"@en .
+
+# === SYSTEM 2: SoilMonitoringUnitA ===
+<SoilMonitoringUnitA> a dcat:Resource, ssn:System ;
+    dcterms:title "Soil Monitoring Unit A"@en ;
+    ssn:hasSubSystem <SoilMoistureSensor01> ;
+    ssn:hasSubSystem <SoilTemperatureSensor01> ;
+    ssn:hasDeployment <Deployment02> .
+
+<SoilMoistureSensor01> a sosa:Sensor ;
+    dcterms:title "Soil Moisture Sensor 01"@en ;
+    sosa:observes <props/SoilMoisture> .
+
+<SoilTemperatureSensor01> a sosa:Sensor ;
+    dcterms:title "Soil Temperature Sensor 01"@en ;
+    sosa:observes <props/SoilTemperature> .
+
+<props/SoilMoisture> a sosa:ObservableProperty ;
+    dcterms:title "Soil Moisture"@en .
+
+<props/SoilTemperature> a sosa:ObservableProperty ;
+    dcterms:title "Soil Temperature"@en .
+
+<Deployment02> a ssn:Deployment ;
+    ssn:deployedSystem <SoilMonitoringUnitA> ;
+    ssn:deploymentLocation <sites/Plot002> ;
+    dcterms:date "2025-04-15"^^xsd:date .
+
+<sites/Plot002> a sosa:FeatureOfInterest ;
+    dcterms:title "Agricultural Plot 002"@en ;
+    foaf:based_near "Maryville, TN"@en .

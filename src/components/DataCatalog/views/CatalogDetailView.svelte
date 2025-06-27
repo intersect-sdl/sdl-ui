@@ -52,8 +52,7 @@
   import { CirclePlusOutline, EnvelopeOutline, ImageOutline } from "flowbite-svelte-icons";
 </script>
 
-<article typeof="dcat:Catalog" about={catalog.uri} class="p-4">
-  <ResourceHeader resource={catalog} />
+<div typeof="dcat:Catalog" about={catalog.uri}>
   <h2>Catalog Details:</h2>
   <div class="grid grid-cols-3 gap-4 border p-2">
     <div class="col-span-2 border p-2">
@@ -137,7 +136,7 @@
       <Previous bind:prev={catalog.prev} />
     </div>
   </div>
-</article>
+</div>
 
 <style>
 </style>

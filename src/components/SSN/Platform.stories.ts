@@ -1,17 +1,17 @@
-import SSNPlatformBuilder from "$lib/components/PlatformBuilder/PlatformBuilder.svelte";
+import SSNPlatform from "$lib/components/SSN/Platform.svelte";
 import type { Meta, StoryObj } from "@storybook/svelte";
 
 
-const meta: Meta<SSNPlatformBuilder> = {
-  title: "SDL/Platform Builder",
-  component: SSNPlatformBuilder,
+const meta: Meta<SSNPlatform> = {
+  title: "SDL/SSN/Platform",
+  component: SSNPlatform,
   parameters: {
     layout: "fullscreen",
   },
 };
 
 export default meta;
-type Story = StoryObj<SSNPlatformBuilder>;
+type Story = StoryObj<SSNPlatform>;
 
 export const Default: Story = {
   name: "Default View",

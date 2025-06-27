@@ -96,9 +96,6 @@
 
   <div>
     <h2 class="text-xl font-bold">Systems</h2>
-    {#each systems as sys, i}
-      
-    {/each}
     <Button on:click={addSystem} class="btn">Add Another System</Button>
   </div>
 </section>

@@ -7,7 +7,7 @@ import aclRDF from "./repositories.ttl?raw";
 
 
 const meta = {
-	title: 'Application/DCAT/Catalog View',
+	title: 'SDL/DCAT/Catalog View',
 	component: DataCatalogs,
 	parameters: {
 		// More on how to position stories at: https://storybook.js.org/docs/configure/story-layout
@@ -17,7 +17,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const file = new File([aclRDF], "repositories.ttl?", { type: "text/turtle" });
+const file = new File([aclRDF], "repositories.ttl", { type: "text/turtle" });
 const catalog = Catalog.fromFile("http://acl.intersect.ornl.gov/dms/drs/", file);
 
 export const Default: Story = {

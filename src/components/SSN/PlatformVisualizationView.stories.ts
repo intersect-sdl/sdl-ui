@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/svelte";
 
 const meta = {
   component: PlatformView,
-  title: "SDL/Platform View",
+  title: "SDL/SSN/Platform Visualization",
 } satisfies Meta<typeof PlatformView>;
 
 export default meta;

@@ -12,8 +12,7 @@ const meta = {
 			control: { type: 'select' },
 			options: ['xsmall', 'small', 'medium', 'large', 'xlarge']
 		}
-	},
-	data: {}
+	}
 } satisfies Meta<Grid>;
 
 export default meta;
