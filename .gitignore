@@ -5,9 +5,13 @@ node_modules
 .vercel
 .netlify
 .wrangler
-/.svelte-kit
 /build
 /dist
+
+.svelte-kit/generated
+.svelte-kit/output
+.svelte-kit/types
+.svelte-kit/__package__
 
 # OS
 .DS_Store
