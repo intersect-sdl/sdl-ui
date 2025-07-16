@@ -1,25 +1,25 @@
 <script lang="ts">
-  import { Table } from 'flowbite-svelte';
-  import { onMount } from 'svelte';
-  import * as d3 from 'd3';
+  import "$lib/components/components.css";
+  import { Table, TableBody, TableBodyCell, TableBodyRow, TableHead, TableHeadCell } from "flowbite-svelte";
+  import * as d3 from "d3";
 
-  export let data: any[] = [];
-  export let columns: string[] = [];
-  export let sortable = true;
-  export let paginated = true;
-  export let pageSize = 25;
+  import { PaginationNav, Pagination, PaginationItem } from "flowbite-svelte";
 
-  let currentPage = 1;
-  let sortedData = [];
-  let sortColumn: string | null = null;
-  let sortAsc = true;
+  let { data, columns }: { data: any[]; columns: any[] } = $props();
+  let sortable = true;
+  let paginated = true;
+  let pageSize = 25;
 
-  $: totalPages = Math.ceil(data.length / pageSize);
-  $: paginatedData = paginated
-    ? sortedData.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-    : sortedData;
+  let currentPage = $state(1);
+  let sortColumn = $state<string | null>(null);
+  let sortAsc = $state(true);
+  let sortedData = $state<any[]>([]);
 
-  const sortBy = (col: string) => {
+  $effect(() => {
+    sortedData = [...data];
+  });
+
+  function sortBy(col: string) {
     if (!sortable) return;
 
     if (sortColumn === col) {
@@ -29,78 +29,49 @@
       sortAsc = true;
     }
 
-    sortedData = [...data].sort((a, b) => {
-      return d3.ascending(a[col], b[col]) * (sortAsc ? 1 : -1);
-    });
-  };
+    sortedData = [...data].sort((a, b) => d3.ascending(a[col], b[col]) * (sortAsc ? 1 : -1));
+  }
 
-  onMount(() => {
-    sortedData = [...data];
-  });
+  const totalPages = $derived(Math.ceil(data.length / pageSize));
 
-  const nextPage = () => {
-    if (currentPage < totalPages) currentPage++;
-  };
+  let paginatedData = $derived(paginated ? sortedData.slice((currentPage - 1) * pageSize, currentPage * pageSize) : sortedData);
 
-  const prevPage = () => {
-    if (currentPage > 1) currentPage--;
-  };
+  function handlePageChange(page: number) {
+    currentPage = page;
+  }
 </script>
 
-<div xmlns:dcat="http://www.w3.org/ns/dcat#" xmlns:dcterms="http://purl.org/dc/terms/">
-	<article>
-<Table class="w-full text-sm text-left text-gray-500">
-  <thead class="text-xs text-gray-700 uppercase bg-gray-50">
-    <tr>
-      {#each columns as col}
-        <th
-          class="px-6 py-3 cursor-pointer"
-          on:click={() => sortBy(col)}
-        >
-          {col}
-          {#if sortColumn === col}
-            <span>{sortAsc ? ' ↑' : ' ↓'}</span>
-          {/if}
-        </th>
-      {/each}
-    </tr>
-  </thead>
-  <tbody>
-    {#each paginatedData as row}
-      <tr class="bg-white border-b hover:bg-gray-50">
+<main class="flex ">
+  <article>
+    <Table class="w-full text-sm text-left text-gray-500">
+      <TableHead class="text-xs text-gray-700 uppercase bg-gray-50">
         {#each columns as col}
-          <td class="px-3 py-2">{row[col]}</td>
+          <TableHeadCell class="px-2 py-1 cursor-pointer" onclick={() => sortBy(col)}>
+            {col}
+            {#if sortColumn === col}
+              <span>{sortAsc ? " ↑" : " ↓"}</span>
+            {/if}
+          </TableHeadCell>
         {/each}
-      </tr>
-    {/each}
-  </tbody>
-</Table>
+      </TableHead>
+      <TableBody>
+        {#each paginatedData as row}
+          <TableBodyRow class="bg-white border-b hover:bg-gray-50">
+            {#each columns as col}
+              <TableBodyCell class="px-2 py-2">{row[col]}</TableBodyCell>
+            {/each}
+          </TableBodyRow>
+        {/each}
+      </TableBody>
+    </Table>
 
-{#if paginated}
-  <div class="flex justify-between items-center mt-4">
-    <button
-      class="px-4 py-2 text-sm bg-gray-200 hover:bg-gray-300 rounded disabled:opacity-50"
-      on:click={prevPage}
-      disabled={currentPage === 1}
-    >
-      Previous
-    </button>
-
-    <span class="text-sm text-gray-600">
-      Page {currentPage} of {totalPages}
-    </span>
-
-    <button
-      class="px-4 py-2 text-sm bg-gray-200 hover:bg-gray-300 rounded disabled:opacity-50"
-      on:click={nextPage}
-      disabled={currentPage === totalPages}
-    >
-      Next
-    </button>
-  </div>
-{/if}
-</article>
-</div>
+    {#if paginated}
+      <div class="relative w-full mx-auto bg-linear-to-r p-6 bg-white dark:bg-gray-900 flex flex-col justify-center items-center gap-3">
+        <PaginationNav {currentPage} {totalPages} onPageChange={handlePageChange} />
+      </div>
+    {/if}
+  </article>
+</main>
 
 <style>
 </style>
