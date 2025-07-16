@@ -1,45 +1,35 @@
 import type { Meta, StoryObj } from '@storybook/svelte';
 import Grid from './DataGrid.svelte';
 
+//import rawData from "./Poplar_VOC_GWAS_Traits_V7.csv?raw";
+
+import * as d3 from "d3";
+
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 const meta = {
-	title: 'Components/Grid',
-	component: Grid,
-	tags: ['autodocs'],
-	argTypes: {
-		Color: { control: 'color' },
-		size: {
-			control: { type: 'select' },
-			options: ['xsmall', 'small', 'medium', 'large', 'xlarge']
-		}
-	}
+  title: "Components/Grid",
+  component: Grid,
+//   tags: ["autodocs"],
+//   argTypes: {
+//   },
+  parameters: {
+    // More on how to position stories at: https://storybook.js.org/docs/configure/story-layout
+  },
 } satisfies Meta<Grid>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+
+//const file = new File([rawData], "/Poplar_VOC_GWAS_Traits_V7.csv");
+const csvData = await d3.csv("/Poplar_VOC_GWAS_Traits_V7.csv");
+
+
+
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const Primary: Story = {
+export const Default: Story = {
 	args: {
-		data: {
-			rows: [
-				{
-					cell: [
-						{ data: '1', isHeader: true },
-						{ data: '2', isHeader: true },
-						{ data: '3', isHeader: true }
-					]
-				},
-				{ cell: [{ data: '4' }, { data: '5' }, { data: '6' }] },
-				{ cell: [{ data: '7' }, { data: '8' }, { data: '9' }] },
-				{
-					cell: [
-						{ data: '10', colspan: 2 },
-						{ data: '11', rowspan: 2 }
-					]
-				},
-				{ cell: [{ data: '12' }, { data: '13' }] }
-			]
-		}
+		data: csvData, 
+		columns: csvData.columns
 	}
 };
