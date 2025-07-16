@@ -41,8 +41,6 @@
   }
 </script>
 
-<main class="flex ">
-  <article>
     <Table class="w-full text-sm text-left text-gray-500">
       <TableHead class="text-xs text-gray-700 uppercase bg-gray-50">
         {#each columns as col}
@@ -70,8 +68,6 @@
         <PaginationNav {currentPage} {totalPages} onPageChange={handlePageChange} />
       </div>
     {/if}
-  </article>
-</main>
 
 <style>
 </style>
