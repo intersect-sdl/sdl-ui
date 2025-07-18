@@ -4,7 +4,7 @@
   //import { page } from "$app/state";
   //let activeUrl = $state(page.url.pathname);
   //import PlusPlaceholder from "../../utils/PlusPlaceholder.svelte";
-  const spanClass = "flex-1 ms-3 whitespace-nowrap";
+  const spanClass = "w-full flex-1 ms-3 whitespace-nowrap";
   const demoSidebarUi = uiHelpers();
   let isDemoOpen = $state(false);
   const closeDemoSidebar = demoSidebarUi.close;
@@ -17,7 +17,7 @@
 
 {#snippet renderItems(resources, label)}
   {#if resources && resources.length > 0}
-    <SidebarDropdownWrapper label={label} btnClass="p-2" class="p-1 w-full">
+    <SidebarDropdownWrapper label={label} btnClass="p-2" svgClass="h-2 w-2">
       {#each resources as resource}
         <SidebarItem label={resource.title} href="/" {spanClass}>
           {#snippet icon()}
