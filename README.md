@@ -1,53 +1,179 @@
-# Svelte library
+# SDL UI Component Library
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+A comprehensive SvelteKit component library for building semantic web interfaces in the Scientific Data Layer (SDL) frontend.
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
+## Overview
 
-## Creating a project
+This library provides a collection of reusable UI components designed specifically for working with RDF data and semantic web concepts. It includes components for rendering and editing various types of resources, data visualization, and workspace management.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Features
 
-```bash
-# create a new project in the current directory
-npx sv create
+### Semantic Components
 
-# create a new project in my-app
-npx sv create my-app
-```
+- Dublin Core Terms (DCT) components
+- Sensor Network (SSN) components
+- DCAT Catalog components
+- PROV provenance components
 
-## Developing
+### Data Display
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+- Resource viewers and editors
+- Data grids and lists
+- Visualization components
 
-```bash
-npm run dev
+### Workspace Management
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+- Container-based workspaces
+- Navigation components
+- Resource organization tools
 
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
-
-## Building
-
-To build your library:
+## Installation
 
 ```bash
-npm run package
+pnpm add @sdl/ui
 ```
 
-To create a production version of your showcase app:
+## Usage
+
+### Basic Components
+
+```svelte
+<script lang="ts">
+  import { ResourceView, DataGrid } from '@sdl/ui';
+  
+  export let resources = [];
+</script>
+
+<DataGrid {resources}>
+  <ResourceView slot="item" let:resource />
+</DataGrid>
+```
+
+### Semantic Components
+
+```svelte
+<script lang="ts">
+  import { DCT, SSN, PROV } from '@sdl/ui';
+  
+  export let metadata = {};
+</script>
+
+<DCT.TitleView value={metadata.title} />
+<SSN.PlatformView platform={metadata.platform} />
+<PROV.ActivityView activity={metadata.activity} />
+```
+
+### Workspace Components
+
+```svelte
+<script lang="ts">
+  import { Workspace, WorkspaceNavigation } from '@sdl/ui';
+  
+  export let workspaceId = 'workspace1';
+</script>
+
+<Workspace {workspaceId}>
+  <WorkspaceNavigation />
+  <slot />
+</Workspace>
+```
+
+## Component Categories
+
+### Resource Components
+
+Core components for working with RDF resources:
+
+- `ResourceView`: Display resource details
+- `ResourceEditor`: Edit resource properties
+- `ResourceList`: List of resources
+- `ResourceGrid`: Grid view of resources
+
+### Semantic Components
+
+Components for specific vocabularies:
+
+- `DCT/*`: Dublin Core Terms components
+- `SSN/*`: Sensor Network components
+- `PROV/*`: Provenance components
+- `DCAT/*`: Data Catalog components
+
+### Data Components
+
+Generic data display components:
+
+- `DataGrid`: Tabular data display
+- `List`: Generic list component
+- `Tree`: Hierarchical data display
+- `Canvas`: Drawing and visualization
+
+### Workspace Components
+
+Components for managing workspaces:
+
+- `Workspace`: Main workspace container
+- `WorkspaceMenu`: Navigation menu
+- `WorkspaceNavigation`: Breadcrumb navigation
+
+## Styling
+
+The library uses Tailwind CSS with custom configuration:
+
+```js
+// tailwind.config.js
+module.exports = {
+  content: ['./src/**/*.{svelte,js,ts}'],
+  theme: {
+    extend: {
+      // Custom theme extensions
+    }
+  },
+  plugins: [
+    require('flowbite/plugin')
+  ]
+}
+```
+
+## Development
+
+### Project Structure
+
+```
+libs/ui/
+├── src/
+│   ├── components/     # UI components
+│   │   ├── DCT/       # Dublin Core components
+│   │   ├── SSN/       # Sensor Network components
+│   │   ├── PROV/      # Provenance components
+│   │   └── ...
+│   ├── stores/        # Svelte stores
+│   └── utils/         # Helper functions
+├── stories/           # Storybook stories
+└── tests/            # Component tests
+```
+
+### Running Storybook
 
 ```bash
-npm run build
+pnpm storybook
 ```
 
-You can preview the production build with `npm run preview`.
+### Testing
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```bash
+pnpm test
+```
 
-## Publishing
+## Contributing
+
+1. Follow component organization pattern
+2. Add Storybook stories
+3. Include tests
+4. Document props and events
+
+## License
+
+MIT
 
 Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
 

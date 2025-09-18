@@ -3,6 +3,9 @@
 		"paths": {
 			"$lib": [
 				"../path/to/my-file.js"
+			],
+			"$app/types": [
+				"./types/index.d.ts"
 			]
 		},
 		"rootDirs": [
