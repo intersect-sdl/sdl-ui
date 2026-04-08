@@ -1,7 +1,7 @@
 import type { StorybookConfig } from '@storybook/sveltekit';
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|ts|svelte)"],
+  stories: ["../lib/**/*.mdx", "../lib/**/*.stories.@(js|ts|svelte)"],
   addons: [
     "@storybook/addon-svelte-csf",
     "@chromatic-com/storybook",
@@ -12,20 +12,20 @@ const config: StorybookConfig = {
     name: "@storybook/sveltekit",
     options: {},
   },
-  staticDirs: ["../static"],
-  async viteFinal(config) {
-    // Handle Node.js module compatibility issues
-    config.define = {
-      ...config.define,
-      global: 'globalThis',
-    };
+  // staticDirs: ["../static"],
+  // async viteFinal(config) {
+  //   // Handle Node.js module compatibility issues
+  //   config.define = {
+  //     ...config.define,
+  //     global: 'globalThis',
+  //   };
     
-    config.optimizeDeps = {
-      ...config.optimizeDeps,
-      include: ['xml2js'],
-    };
+  //   config.optimizeDeps = {
+  //     ...config.optimizeDeps,
+  //     include: ['xml2js'],
+  //   };
 
-    return config;
-  },
+  //   return config;
+  // },
 };
 export default config;

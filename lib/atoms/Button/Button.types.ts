@@ -17,30 +17,30 @@ export interface ButtonProps {
    * @default 'primary'
    */
   variant?: ButtonVariant;
-  
+
   /**
    * The size of the button
    * @default 'md'
    */
   size?: ButtonSize;
-  
+
   /**
    * Whether the button is in a loading state
    * @default false
    */
   loading?: boolean;
-  
+
   /**
    * Whether the button is disabled
    * @default false
    */
   disabled?: boolean;
-  
+
   /**
    * The type of the button
    * @default 'button'
    */
-  type?: 'button' | 'submit' | 'reset';
+  type?: "button" | "submit" | "reset";
 
   /**
    * Additional CSS classes to be applied
@@ -56,13 +56,16 @@ export interface ButtonProps {
   /**
    * Content of the button - can be a snippet or string
    */
-  children?: import('svelte').Snippet;
+  children?: import("svelte").Snippet;
 
   /**
    * Text content for the button (alternative to children)
    */
   text?: string;
+  label?: string;
 
+  /** The onclick event handler */
+  onclick?: () => void;
 }
 
 /**

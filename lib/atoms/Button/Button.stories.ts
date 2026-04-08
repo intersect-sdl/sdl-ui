@@ -34,7 +34,7 @@ const meta = {
       description: 'Text content of the button'
     }
   }
-} satisfies Meta<Button>;
+} satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -42,16 +42,14 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     variant: 'primary',
-    text: 'Primary Button',
-    onClick: () => console.log('Primary button clicked')
+    text: 'Primary Button'
   }
 };
 
 export const Secondary: Story = {
   args: {
     variant: 'secondary',
-    text: 'Secondary Button',
-    onClick: () => console.log('Secondary button clicked')
+    text: 'Secondary Button'
   }
 };
 

@@ -2,9 +2,8 @@
   import "$lib/components.css";
   import type { ButtonProps, ButtonVariant, ButtonSize } from "./Button.types";
   import { twMerge } from "tailwind-merge";
-  import { createEventDispatcher } from "svelte";
 
-  let {
+  const {
     variant = 'primary',
     size = 'md',
     loading = false,
@@ -13,24 +12,9 @@
     class: className = '',
     icon,
     children,
-    text
-  } = $props<ButtonProps>();
-
-  /**
-   * Event dispatcher for click events
-   */
-  const dispatch = createEventDispatcher<{
-    click: MouseEvent;
-  }>();
-
-  /**
-   * Handle click events
-   */
-  function handleClick(event: MouseEvent) {
-    if (!disabled && !loading) {
-      dispatch("click", event);
-    }
-  }
+    text,
+    ...props
+  }: ButtonProps = $props();
 
   /**
    * CSS classes based on variant
@@ -102,7 +86,7 @@
   `;
 </script>
 
-<button {type} {disabled} class={classes} onclick={handleClick}>
+<button {type} {disabled} class={classes} {...props}>
   {#if loading}
     {@html spinner}
   {/if}

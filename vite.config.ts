@@ -11,20 +11,24 @@ export default defineConfig({
   plugins: [svelte(), tailwindcss()],
   resolve: {
     alias: {
-      $lib: path.resolve(__dirname, "./src"),
+      $lib: path.resolve(__dirname, "./lib"),
     },
   },
   build: {
     target: "esnext",
     outDir: "dist",
     lib: {
-      entry: path.resolve(__dirname, "./src/index.ts"),
-      name: "ui",
+      entry: {
+        index: path.resolve(__dirname, "./lib/index.ts"),
+        atoms: path.resolve(__dirname, "./lib/atoms.ts"),
+        molecules: path.resolve(__dirname, "./lib/molecules.ts"),
+        organisms: path.resolve(__dirname, "./lib/organisms.ts"),
+      },
       formats: ["es", "cjs"],
-      fileName: (format) => `ui.${format}.js`,
+      fileName: (format, entryName) => `${entryName}.${format}.js`,
     },
     rollupOptions: {
-      external: ["svelte", "svelte/internal"],
+      external: ["svelte", "svelte/internal", "@sveltejs/kit", "$app/environment", "$app/state", "$app/navigation"],
       output: {
         globals: {
           svelte: "svelte",

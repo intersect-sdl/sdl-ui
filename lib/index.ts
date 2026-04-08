@@ -1,16 +1,12 @@
-// Atomic Design Components
-export * from './atoms/Button';
-export * from './atoms/Input';
-export * from './atoms/Label';
-export * from './atoms/Icon';
-export * from './atoms/Spinner';
-export * from './atoms/Typography';
-export * from './molecules/List';
-export * from './molecules/Collapsible';
-export * from './molecules/Sidebar';
+// Full SDL UI Library
+// For selective imports, use specific entry points:
+// import { Button } from '@sdl/ui/atoms'
+// import { Sidebar } from '@sdl/ui/molecules'
+// import { DataCatalog } from '@sdl/ui/organisms'
 
-// Domain Components
-export * as Workspace from './organisms/Workspace';
-export * as DataCatalog from './organisms/DataCatalog';
-export * as XRD from './organisms/XRDResult';
-export * as TGA from './organisms/TGA_MS';
+// Re-export all components for backward compatibility
+export * from './atoms';
+export * from './molecules';
+// Organisms are commented out to avoid heavy dependencies by default
+// Uncomment or import directly from '@sdl/ui/organisms' if needed
+// export * from './organisms';

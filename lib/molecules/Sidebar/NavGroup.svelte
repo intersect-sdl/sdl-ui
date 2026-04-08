@@ -1,10 +1,6 @@
 <script lang="ts">
-  import type { PageMeta } from "@sdl/doc-gen";
 
-  let { navGroup }: { navGroup: PageMeta } = $props();
-
-console.log("NavGroup:", navGroup);
-
+  let { navGroup } = $props();
   let open = $state(false);
 </script>
 
@@ -26,7 +22,8 @@ console.log("NavGroup:", navGroup);
 {/snippet}
 
 <div class="p-2 w-full flex bg-nav-item hover:border-r border-primary-300">
-  <a href={navGroup.slug} class="w-full flex" onclick={() => (open = !open)}><span class="w-full">{navGroup.title}</span>
+  <!-- <a href={navGroup.slug} class="w-full flex" onclick={() => (open = !open)}><span class="w-full">{navGroup.title}</span> -->
+  <a href={navGroup.slug} class="w-full flex"><span class="w-full">{navGroup.title}</span>
   {#if open}
     {@render iconOpen()}
   {:else}

@@ -1,6 +1,6 @@
 # SDL UI Component Library
 
-A comprehensive SvelteKit component library for building semantic web interfaces in the Scientific Data Layer (SDL) frontend.
+A modular Svelte component library for the Scientific Data Layer project, designed with selective imports to minimize bundle size and avoid unnecessary dependencies.
 
 ## Overview
 

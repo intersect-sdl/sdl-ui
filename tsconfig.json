@@ -1,12 +1,12 @@
 {
-  "extends": ["../../tsconfig.base.json","./.svelte-kit/tsconfig.json"],
+  "extends": ["./.svelte-kit/tsconfig.json"],
   "compilerOptions": {
     "composite": true,
     "declaration": true,
     "declarationMap": true,
     "outDir": "dist"
   },
-  "include": ["src/components"], // set inlude option here to specify the source directory,
+  "include": ["lib"], // set inlude option here to specify the source directory,
 	"exclude": [
     "./src/**/*.stories.ts"
   ],

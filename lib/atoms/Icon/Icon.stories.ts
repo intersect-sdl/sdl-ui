@@ -46,7 +46,7 @@ const meta = {
     }
   },
   tags: ['autodocs']
-} satisfies Meta<Icon>;
+} satisfies Meta<typeof Icon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

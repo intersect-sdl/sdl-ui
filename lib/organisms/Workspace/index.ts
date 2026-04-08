@@ -1,5 +1,3 @@
-import Workspace from './Workspace.svelte'
-import WorkspaceMenu from './WorkspaceMenu.svelte'
-import WorkspaceNavigation from './WorkspaceNavigation.svelte'
-
-export { Workspace, WorkspaceMenu, WorkspaceNavigation }
+export { default as Workspace } from './Workspace.svelte';
+export { default as WorkspaceMenu } from './WorkspaceMenu.svelte';
+export { default as WorkspaceNavigation } from './WorkspaceNavigation.svelte';

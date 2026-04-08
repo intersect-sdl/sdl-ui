@@ -1,0 +1,21 @@
+main {
+	grid-area: main;
+}
+.doc-container {
+	margin: 2px;
+	padding: 2px;
+}
+.doc-container div.ProseMirror {
+	margin: 2px;
+	padding: 2px;
+}
+.doc-container div.ProseMirror * {
+    margin: 2px;
+	padding: 2px;
+	border: 1px solid;
+	border-radius: 5px;
+	border-color: transparent;
+}
+.doc-container div.ProseMirror *:hover {
+    border-color: black;
+}
