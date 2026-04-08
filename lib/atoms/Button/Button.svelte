@@ -21,28 +21,28 @@
    */
   const variantClasses = {
     primary: {
-      base: "bg-primary-600 text-white",
-      hover: "hover:bg-blue-700",
-      focus: "focus:ring-4 focus:ring-blue-300",
-      disabled: "dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800",
+      base: "bg-primary text-primary-foreground",
+      hover: "hover:bg-primary/90",
+      focus: "focus:ring-4 focus:ring-ring/30",
+      disabled: "dark:bg-primary dark:hover:bg-primary/90",
     },
     secondary: {
-      base: "bg-secondary-600 text-gray-900 border border-gray-300",
-      hover: "hover:bg-gray-100",
-      focus: "focus:ring-4 focus:ring-gray-200",
-      disabled: "dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700",
+      base: "bg-secondary text-secondary-foreground border border-border",
+      hover: "hover:bg-secondary/80",
+      focus: "focus:ring-4 focus:ring-ring/20",
+      disabled: "dark:bg-secondary dark:text-secondary-foreground dark:border-border",
     },
     tertiary: {
-      base: "text-blue-700 border border-blue-700",
-      hover: "hover:text-white hover:bg-blue-800",
-      focus: "focus:ring-4 focus:ring-blue-300",
-      disabled: "dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800",
+      base: "text-primary border border-primary bg-transparent",
+      hover: "hover:text-primary-foreground hover:bg-primary",
+      focus: "focus:ring-4 focus:ring-ring/30",
+      disabled: "dark:border-primary dark:text-primary",
     },
     ghost: {
-      base: "text-blue-700",
-      hover: "hover:text-blue-900",
-      focus: "focus:ring-4 focus:ring-blue-300",
-      disabled: "dark:text-blue-400 dark:hover:text-blue-300",
+      base: "text-primary bg-transparent",
+      hover: "hover:bg-primary/10",
+      focus: "focus:ring-4 focus:ring-ring/20",
+      disabled: "dark:text-primary",
     },
   };
 

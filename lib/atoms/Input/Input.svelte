@@ -2,7 +2,6 @@
   import "$lib/components.css";
   import type { InputProps, InputVariant, InputSize } from "./Input.types";
   import { twMerge } from "tailwind-merge";
-  import { createEventDispatcher } from "svelte";
 
   let {
     variant = 'default',
@@ -20,18 +19,12 @@
     'aria-describedby': ariaDescribedBy = '',
     class: className = '',
     error = '',
-    helpText = ''
-  } = $props<InputProps>();
-
-  /**
-   * Event dispatcher for input events
-   */
-  const dispatch = createEventDispatcher<{
-    input: Event;
-    change: Event;
-    focus: FocusEvent;
-    blur: FocusEvent;
-  }>();
+    helpText = '',
+    oninput,
+    onchange,
+    onfocus,
+    onblur
+  }: InputProps = $props();
 
   /**
    * Base input styling classes
@@ -48,23 +41,23 @@
   };
 
   /**
-   * Variant-specific classes
+   * Variant-specific classes using shadcn CSS variables
    */
   const variantClasses: Record<InputVariant, string> = {
-    default: 'border-gray-300 focus:border-primary-500 focus:ring-primary-500/20 text-gray-900 bg-white',
-    error: 'border-red-300 focus:border-red-500 focus:ring-red-500/20 text-gray-900 bg-white',
-    success: 'border-green-300 focus:border-green-500 focus:ring-green-500/20 text-gray-900 bg-white'
+    default: 'border-input bg-background text-foreground focus:border-ring focus:ring-ring/20',
+    error: 'border-destructive bg-background text-foreground focus:border-destructive focus:ring-destructive/20',
+    success: 'border-green-500 bg-background text-foreground focus:border-green-500 focus:ring-green-500/20'
   };
 
   /**
    * Disabled state classes
    */
-  const disabledClasses = 'opacity-50 cursor-not-allowed bg-gray-50';
+  const disabledClasses = 'opacity-50 cursor-not-allowed bg-muted';
 
   /**
    * Readonly state classes
    */
-  const readonlyClasses = 'bg-gray-50 cursor-default';
+  const readonlyClasses = 'bg-muted cursor-default';
 
   /**
    * Computed input classes
@@ -79,25 +72,6 @@
       className
     )
   );
-
-  /**
-   * Handle input events
-   */
-  function handleInput(event: Event) {
-    dispatch('input', event);
-  }
-
-  function handleChange(event: Event) {
-    dispatch('change', event);
-  }
-
-  function handleFocus(event: FocusEvent) {
-    dispatch('focus', event);
-  }
-
-  function handleBlur(event: FocusEvent) {
-    dispatch('blur', event);
-  }
 
   /**
    * Generate unique ID if not provided
@@ -126,20 +100,20 @@
       helpText ? helpId : ''
     )}
     aria-invalid={variant === 'error'}
-    oninput={handleInput}
-    onchange={handleChange}
-    onfocus={handleFocus}
-    onblur={handleBlur}
+    {oninput}
+    {onchange}
+    {onfocus}
+    {onblur}
   />
-  
+
   {#if error}
-    <p id={errorId} class="text-sm text-red-600" role="alert">
+    <p id={errorId} class="text-sm text-destructive" role="alert">
       {error}
     </p>
   {/if}
-  
+
   {#if helpText && !error}
-    <p id={helpId} class="text-sm text-gray-500">
+    <p id={helpId} class="text-sm text-muted-foreground">
       {helpText}
     </p>
   {/if}

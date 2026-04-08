@@ -28,7 +28,7 @@ export default defineConfig({
       fileName: (format, entryName) => `${entryName}.${format}.js`,
     },
     rollupOptions: {
-      external: ["svelte", "svelte/internal", "@sveltejs/kit", "$app/environment", "$app/state", "$app/navigation"],
+      external: ["svelte", "svelte/internal", "@sveltejs/kit", "$app/environment", "$app/state", "$app/navigation", "@sdl/rdf", /^@sdl\/rdf\//, "d3", /^d3-.*/, "echarts", /^echarts\/.*/],
       output: {
         globals: {
           svelte: "svelte",

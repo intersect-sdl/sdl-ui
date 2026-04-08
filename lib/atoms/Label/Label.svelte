@@ -14,7 +14,7 @@
   /**
    * Base label styling classes
    */
-  const baseClasses = 'block font-medium text-gray-700';
+  const baseClasses = 'block font-medium text-foreground';
 
   /**
    * Size-specific classes

@@ -30,12 +30,12 @@
    * Color-specific classes
    */
   const colorClasses: Record<SpinnerColor, string> = {
-    primary: 'text-primary-600',
-    secondary: 'text-secondary-600',
-    success: 'text-green-600',
-    warning: 'text-yellow-600',
-    error: 'text-red-600',
-    gray: 'text-gray-600',
+    primary: 'text-primary',
+    secondary: 'text-secondary',
+    success: 'text-success',
+    warning: 'text-warning',
+    error: 'text-destructive',
+    gray: 'text-muted-foreground',
     white: 'text-white'
   };
 

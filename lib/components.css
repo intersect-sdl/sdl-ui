@@ -1144,6 +1144,92 @@
   --light-gray: #DBDCDB;
 }
 
+/* -- shadcn-svelte semantic tokens -------
+   Mapped from the SDL palette above so that shadcn-style components and the
+   cn() utility can use semantic names (e.g. bg-primary, text-foreground).
+   These co-exist with the @theme block - Tailwind 4 reads @theme, shadcn
+   components read these :root vars directly.
+  ---------------------------------------------------------------------------- */
+:root {
+  /* SDL primary = green (#04682a range) */
+  --primary:            #04682a;
+  --primary-foreground: #ffffff;
+
+  /* SDL secondary = cyan/blue (#007ac6 range) */
+  --secondary:            #c9eaff;
+  --secondary-foreground: #002033;
+
+  /* Neutral surface */
+  --background:  #ffffff;
+  --foreground:  #161f24;
+
+  /* Card */
+  --card:            #ffffff;
+  --card-foreground: #161f24;
+
+  /* Popover */
+  --popover:            #ffffff;
+  --popover-foreground: #161f24;
+
+  /* Muted (subdued backgrounds and text) */
+  --muted:            #e5e5e5;
+  --muted-foreground: #757575;
+
+  /* Accent = mint/teal */
+  --accent:            #5de9cc;
+  --accent-foreground: #003329;
+
+  /* Destructive = rose/red */
+  --destructive:            #e80f42;
+  --destructive-foreground: #ffffff;
+
+  /* Borders, inputs, focus ring */
+  --border: #d2d2d2;
+  --input:  #d2d2d2;
+  --ring:   #04682a;
+
+  /* Border radius base unit (used by shadcn components) */
+  --radius: 0.5rem;
+
+  /* Status colours */
+  --success: #04682a;
+  --warning: #b36000;
+}
+
+
+.dark {
+  --primary:            #44c430;
+  --primary-foreground: #001709;
+
+  --secondary:            #002f4c;
+  --secondary-foreground: #c9eaff;
+
+  --background:  #121212;
+  --foreground:  #f1f1f1;
+
+  --card:            #1e1e1e;
+  --card-foreground: #f1f1f1;
+
+  --popover:            #1e1e1e;
+  --popover-foreground: #f1f1f1;
+
+  --muted:            #2c2c2c;
+  --muted-foreground: #aaaaaa;
+
+  --accent:            #0c856c;
+  --accent-foreground: #cefbf2;
+
+  --destructive:            #ff5980;
+  --destructive-foreground: #2f000b;
+
+  --border: #4a4a4a;
+  --input:  #4a4a4a;
+  --ring:   #44c430;
+
+  --success: #44c430;
+  --warning: #ffb800;
+}
+
 /* Dark theme variables */
 /* :root[data-theme='dark'] {
   --primary-50: #dcfbcc;

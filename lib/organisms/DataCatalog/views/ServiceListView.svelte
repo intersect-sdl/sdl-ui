@@ -1,6 +1,5 @@
 <script lang="ts">
   import { DataService } from "@sdl/rdf/vocab/dcat";
-  import { Span } from 'flowbite-svelte';
 
   let { service = $bindable() }: { service: DataService[] } = $props();
 </script>
@@ -9,7 +8,7 @@
 <div class="border p-4 mb-2">
   <div class="flex pb-2">
     <h3 class="grow text-xl font-bold text-gray-900 dark:text-white">Services</h3>
-    <Span class="flex-none self-center px-1 py-1 text-xs bg-gray-200 rounded-lg">dcat:service</Span>
+    <span class="flex-none self-center px-1.5 py-0.5 text-xs font-mono bg-muted text-muted-foreground rounded">dcat:service</span>
   </div>
   <ul>
     {#each service as _service}

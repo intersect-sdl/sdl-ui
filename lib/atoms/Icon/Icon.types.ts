@@ -13,7 +13,8 @@ export type IconColor = 'current' | 'primary' | 'secondary' | 'success' | 'warni
  */
 export interface IconProps {
   /**
-   * The name of the icon (from flowbite-svelte-icons)
+   * The name of the icon (from the lucide-svelte icon set)
+   * @see https://lucide.dev/icons/
    */
   name: string;
   

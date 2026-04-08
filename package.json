@@ -55,28 +55,24 @@
   },
   "peerDependencies": {
     "@sveltejs/kit": "^2.21.0",
+    "bits-ui": "^1.0.0",
     "d3": "^7.9.0",
     "echarts": "^5.6.0",
-    "flowbite": "^3.1.2",
-    "flowbite-svelte": "^1.12.6",
-    "flowbite-svelte-icons": "^2.3.0",
+    "lucide-svelte": "^1.0.0",
     "svelte": "^5.0.0"
   },
   "peerDependenciesMeta": {
+    "bits-ui": {
+      "optional": true
+    },
     "d3": {
       "optional": true
     },
     "echarts": {
       "optional": true
     },
-    "flowbite": {
-      "optional": true
-    },
-    "flowbite-svelte": {
-      "optional": true
-    },
-    "flowbite-svelte-icons": {
-      "optional": true
+    "lucide-svelte": {
+      "optional": false
     }
   },
   "devDependencies": {
@@ -110,6 +106,8 @@
     "svelte"
   ],
   "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-svelte": "^1.0.1",
     "tailwind-merge": "^3.4.0"
   },
   "optionalDependencies": {

@@ -1,7 +1,6 @@
 <script lang="ts">
   //import { onMount } from "svelte";
   //import { writable } from "svelte/store";
-  import { Button, Label, Input, Textarea } from 'flowbite-svelte'
   //import type { AnyARecord } from "dns";
 
   import ResourceHeader from '$lib/molecules/Resource/ResourceHeader.svelte';
@@ -72,31 +71,31 @@
     <h2 class="text-xl font-bold">Platform Metadata</h2>
     <div class="grid gap-4 md:grid-cols-3">
       <div>
-        <Label for="platform-name">Platform Name:</Label>
-        <Input id="platform-name" type="text" placeholder="Title" bind:value={platform.name} class="border input" />
+        <label for="platform-name" class="block text-sm font-medium text-foreground mb-1">Platform Name:</label>
+        <input id="platform-name" type="text" placeholder="Title" bind:value={platform.name} class="block w-full border border-input rounded-lg px-3 py-2 text-sm bg-background text-foreground focus:ring-2 focus:ring-ring/20 focus:outline-none" />
       </div>
       <div>
-        <Label for="platform-name">Organization:</Label>
+        <label for="platform-name" class="block text-sm font-medium text-foreground mb-1">Organization:</label>
         <Input type="text" placeholder="Organization" bind:value={platform.organization} class="border input" />
       </div>
       <div>
-        <Label for="platform-name">Location:</Label>
+        <label for="platform-name" class="block text-sm font-medium text-foreground mb-1">Location:</label>
         <Input type="text" placeholder="Location" bind:value={platform.location} class="border input" />
       </div>
       <div class="col-span-3">
-        <Label>Description</Label>
-        <Textarea rows={3} placeholder="Description" bind:value={platform.description} class="border col-span-3 textarea"></Textarea>
+        <label class="block text-sm font-medium text-foreground mb-1">Description</label>
+        <textarea rows="3" placeholder="Description" bind:value={platform.description} class="block w-full border border-input rounded-lg px-3 py-2 text-sm bg-background text-foreground focus:ring-2 focus:ring-ring/20 focus:outline-none resize-y"></textarea>
       </div>
       <div class="col-span-3">
-        <Label>Research Purpose</Label>
-        <Textarea rows={3} placeholder="Research Purpose" bind:value={platform.purpose} class="border col-span-3 textarea"></Textarea>
+        <label class="block text-sm font-medium text-foreground mb-1">Research Purpose</label>
+        <textarea rows="3" placeholder="Research Purpose" bind:value={platform.purpose} class="block w-full border border-input rounded-lg px-3 py-2 text-sm bg-background text-foreground focus:ring-2 focus:ring-ring/20 focus:outline-none resize-y"></textarea>
       </div>
     </div>
   </div>
 
   <div>
     <h2 class="text-xl font-bold">Systems</h2>
-    <Button on:click={addSystem} class="btn">Add Another System</Button>
+    <button type="button" onclick={addSystem} class="inline-flex items-center rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Add Another System</button>
   </div>
 </section>
 

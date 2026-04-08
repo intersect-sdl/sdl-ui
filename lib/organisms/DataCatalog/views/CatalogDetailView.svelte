@@ -48,8 +48,6 @@
   import { QualifiedAttributionView } from "$lib/molecules/Prov";
 
   import ResourceHeader from "$lib/molecules/Resource/ResourceHeader.svelte";
-  import { Toolbar, ToolbarButton, ToolbarGroup } from "flowbite-svelte";
-  import { CirclePlusOutline, EnvelopeOutline, ImageOutline } from "flowbite-svelte-icons";
 </script>
 
 <div typeof="dcat:Catalog" about={catalog.uri}>

@@ -1,3 +1,6 @@
+// shadcn-style UI primitives
+export { Badge } from './atoms/badge';
+
 // Atomic Design Components - Basic UI elements with minimal dependencies
 export * from './atoms/Button';
 export * from './atoms/Input';

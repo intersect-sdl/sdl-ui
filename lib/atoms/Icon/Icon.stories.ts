@@ -8,7 +8,7 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'An icon component using Flowbite Svelte Icons with size and color variants.'
+        component: 'An icon component using lucide-svelte icons with size and color variants.'
       }
     }
   },

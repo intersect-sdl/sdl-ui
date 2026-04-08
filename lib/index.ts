@@ -10,3 +10,6 @@ export * from './molecules';
 // Organisms are commented out to avoid heavy dependencies by default
 // Uncomment or import directly from '@sdl/ui/organisms' if needed
 // export * from './organisms';
+
+// Utilities
+export { cn } from './utils/cn';

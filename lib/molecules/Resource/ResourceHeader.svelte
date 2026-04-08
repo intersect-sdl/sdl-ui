@@ -1,7 +1,6 @@
 <script lang="ts">
   import "$lib/components.css";
-  import { Breadcrumb, BreadcrumbItem, Span } from "flowbite-svelte";
-  let { resource } : { resource: any} = $props();
+    let { resource } : { resource: any} = $props();
 
   const prefixes = {
     owl: "http://www.w3.org/2002/07/owl#",
@@ -38,7 +37,7 @@
     <div>
       {#if resource.type}
         {#each resource.type as type}
-          <Span class="mr-1 px-2 py-1 text-xs bg-gray-200 rounded-lg">{toCurie(type, prefixes)}</Span>
+          <span class="mr-1 px-1.5 py-0.5 text-xs font-mono bg-muted text-muted-foreground rounded">{toCurie(type, prefixes)}</span>
         {/each}
       {/if}
     </div>

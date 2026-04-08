@@ -8,7 +8,7 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'A versatile input component built on Flowbite-Svelte with full accessibility support.'
+        component: 'A versatile input component with full accessibility support.'
       }
     }
   },

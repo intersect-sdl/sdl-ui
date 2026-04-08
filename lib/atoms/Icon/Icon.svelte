@@ -2,26 +2,33 @@
   import "$lib/components.css";
   import type { IconProps, IconSize, IconColor } from "./Icon.types";
   import { twMerge } from "tailwind-merge";
-  
-  // Import commonly used icons from flowbite-svelte-icons
+
+  // Import icons from lucide-svelte
   import {
-    CheckOutline,
-    CloseOutline,
-    ExclamationCircleOutline,
-    InfoCircleOutline,
-    EyeOutline,
-    EyeSlashOutline,
-    UserOutline,
-    EnvelopeOutline,
-    LockOutline,
-    SearchOutline,
-    PlusOutline,
-    MinusOutline,
-    ChevronDownOutline,
-    ChevronUpOutline,
-    ChevronLeftOutline,
-    ChevronRightOutline
-  } from 'flowbite-svelte-icons';
+    Check,
+    X,
+    AlertCircle,
+    Info,
+    Eye,
+    EyeOff,
+    User,
+    Mail,
+    Lock,
+    Search,
+    Plus,
+    Minus,
+    ChevronDown,
+    ChevronUp,
+    ChevronLeft,
+    ChevronRight,
+    BarChart,
+    LayoutGrid,
+    Mailbox,
+    UserRound,
+    CirclePlus,
+    Image,
+    type Icon as LucideIcon
+  } from 'lucide-svelte';
 
   const {
     name,
@@ -49,41 +56,51 @@
    */
   const colorClasses: Record<IconColor, string> = {
     current: 'text-current',
-    primary: 'text-primary-600',
-    secondary: 'text-secondary-600',
-    success: 'text-green-600',
-    warning: 'text-yellow-600',
-    error: 'text-red-600',
-    gray: 'text-gray-600'
+    primary: 'text-primary',
+    secondary: 'text-secondary',
+    success: 'text-success',
+    warning: 'text-warning',
+    error: 'text-destructive',
+    gray: 'text-muted-foreground'
   };
 
   /**
-   * Icon component mapping
+   * Icon component mapping — lucide-svelte icons keyed by semantic name.
+   * Both `solid` and `outline` resolve to the same lucide icon (lucide uses
+   * stroke weight instead of filled/outlined variants).
    */
-  const iconMap = {
+  const iconMap: Record<string, { solid: typeof LucideIcon; outline: typeof LucideIcon }> = {
     // Status icons
-    'check': { solid: CheckOutline, outline: CheckOutline },
-    'x-mark': { solid: CloseOutline, outline: CloseOutline },
-    'exclamation-triangle': { solid: ExclamationCircleOutline, outline: ExclamationCircleOutline },
-    'information-circle': { solid: InfoCircleOutline, outline: InfoCircleOutline },
-    
+    'check': { solid: Check, outline: Check },
+    'x-mark': { solid: X, outline: X },
+    'exclamation-triangle': { solid: AlertCircle, outline: AlertCircle },
+    'information-circle': { solid: Info, outline: Info },
+
     // UI icons
-    'eye': { solid: EyeOutline, outline: EyeOutline },
-    'eye-slash': { solid: EyeSlashOutline, outline: EyeSlashOutline },
-    'user': { solid: UserOutline, outline: UserOutline },
-    'envelope': { solid: EnvelopeOutline, outline: EnvelopeOutline },
-    'lock-closed': { solid: LockOutline, outline: LockOutline },
-    'magnifying-glass': { solid: SearchOutline, outline: SearchOutline },
-    
+    'eye': { solid: Eye, outline: Eye },
+    'eye-slash': { solid: EyeOff, outline: EyeOff },
+    'user': { solid: User, outline: User },
+    'envelope': { solid: Mail, outline: Mail },
+    'lock-closed': { solid: Lock, outline: Lock },
+    'magnifying-glass': { solid: Search, outline: Search },
+
     // Action icons
-    'plus': { solid: PlusOutline, outline: PlusOutline },
-    'minus': { solid: MinusOutline, outline: MinusOutline },
-    
+    'plus': { solid: Plus, outline: Plus },
+    'minus': { solid: Minus, outline: Minus },
+    'circle-plus': { solid: CirclePlus, outline: CirclePlus },
+    'image': { solid: Image, outline: Image },
+
     // Navigation icons
-    'chevron-down': { solid: ChevronDownOutline, outline: ChevronDownOutline },
-    'chevron-up': { solid: ChevronUpOutline, outline: ChevronUpOutline },
-    'chevron-left': { solid: ChevronLeftOutline, outline: ChevronLeftOutline },
-    'chevron-right': { solid: ChevronRightOutline, outline: ChevronRightOutline }
+    'chevron-down': { solid: ChevronDown, outline: ChevronDown },
+    'chevron-up': { solid: ChevronUp, outline: ChevronUp },
+    'chevron-left': { solid: ChevronLeft, outline: ChevronLeft },
+    'chevron-right': { solid: ChevronRight, outline: ChevronRight },
+
+    // Data icons
+    'chart': { solid: BarChart, outline: BarChart },
+    'grid': { solid: LayoutGrid, outline: LayoutGrid },
+    'mailbox': { solid: Mailbox, outline: Mailbox },
+    'user-round': { solid: UserRound, outline: UserRound },
   };
 
   /**
@@ -114,7 +131,7 @@
    */
   const accessibilityProps = $derived(() => {
     if (decorative) {
-      return { 'aria-hidden': 'true' };
+      return { 'aria-hidden': 'true' as const };
     }
     return ariaLabel ? { 'aria-label': ariaLabel } : {};
   });
@@ -124,12 +141,12 @@
   {@const Component = IconComponent()}
   <Component
     class={iconClasses}
-    {...accessibilityProps}
+    {...accessibilityProps()}
   />
 {:else}
   <div
-    class={twMerge('inline-block bg-gray-300 rounded', iconClasses)}
-    {...accessibilityProps}
+    class={twMerge('inline-block bg-muted rounded', iconClasses)}
+    {...accessibilityProps()}
     title={`Missing icon: ${name}`}
   ></div>
 {/if}

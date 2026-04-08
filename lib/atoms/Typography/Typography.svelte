@@ -46,12 +46,12 @@
    * Color-specific classes
    */
   const colorClasses: Record<TypographyColor, string> = {
-    primary: 'text-primary-900',
-    secondary: 'text-secondary-900',
-    success: 'text-green-900',
-    warning: 'text-yellow-900',
-    error: 'text-red-900',
-    gray: 'text-gray-600',
+    primary: 'text-primary-foreground',
+    secondary: 'text-secondary-foreground',
+    success: 'text-success',
+    warning: 'text-warning',
+    error: 'text-destructive',
+    gray: 'text-muted-foreground',
     inherit: 'text-inherit'
   };
 

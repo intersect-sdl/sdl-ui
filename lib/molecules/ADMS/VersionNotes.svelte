@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { Label, Input, Span } from "flowbite-svelte";
 
   let property = "adms:versionNotes";
   let { versionNotes = $bindable() } = $props();
@@ -7,8 +6,8 @@
 
 <div class="pb-2">
   <div class="flex pb-2">
-    <Label class="grow" for={property}>Version Notes</Label>
-    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+    <label class="grow text-sm font-medium text-foreground" for={property}>Version Notes</label>
+    <span class="flex-none px-1.5 py-0.5 text-xs font-mono bg-muted text-muted-foreground rounded">{property}</span>
   </div>
   <Input {property} id={property} type="text" bind:value={versionNotes } class="border" />
 </div>

@@ -1,8 +1,5 @@
 <script lang="ts">
 	import type { Action } from 'svelte/action';
-	import { AccordionItem, Accordion } from 'flowbite-svelte';
-	import { List, Li } from 'flowbite-svelte';
-    import { Table, TableBody, TableBodyCell, TableBodyRow, TableHead, TableHeadCell, Checkbox, TableSearch } from 'flowbite-svelte';
 
 	import * as echarts from 'echarts/core';
 	import { BarChart, LineChart } from 'echarts/charts';
@@ -82,9 +79,9 @@
 					'Procedure Step Id',
 					'Results Step Id',
 					'Sample Flow_mL/min',
-					'Set Point Temperature_°C',
+					'Set Point Temperature_\u00b0C',
 					'Time_min',
-					'Uncalibrated Temperature_°C',
+					'Uncalibrated Temperature_\u00b0C',
 					'Weight Change_%',
 					'Weight_mg'
 				],
@@ -124,86 +121,106 @@
 		{/if}
 	</hgroup>
 	<div class='w-100 h-96' use:setupChart></div>
-	<Accordion flush>
-        <AccordionItem>
-            <span slot=header>Sample:</span>
-            <List list="none">
-                <Li>Name: { result.Sample.Name }</Li>
-                <Li>Mass: { result.Sample.Mass.Value } { result.Sample.Mass.Unit.Name } </Li>
-                <Li>Pan Number: { result.Sample.PanNumber }</Li>
-                <Li>Pan Type: { result.Sample.PanType }</Li>
-                <Li>Notes: {result.Sample.Notes}</Li>
-            </List>
-        </AccordionItem>
-        <AccordionItem>
-            <span slot=header>Analyses:</span>
-        </AccordionItem>
-		<AccordionItem>
-			<span slot="header">Procedure: {result.Procedure.Name}</span>
-			<Accordion flush defaultClass='pl-2'>
-				<AccordionItem>
-					<span slot="header">Configuration:</span>
-					{#each result.Procedure.Configuration.InstrumentConfigurations as Configuration}
-						<List list="none">
-							<Li
-								>Start Experiment After Weight Stabilization: {Configuration.StartExperimentAfterWeightStabilization}</Li
-							>
-							<Li>Enable Air Cool: {Configuration.EnableAirCool}</Li>
-							<Li
-								>Air Cool Until Temperature Is Below: {Configuration.AirCoolUntilTemperatureIsBelow}</Li
-							>
-							<Li>End Of Test Delay: {Configuration.EndOfTestDelay}</Li>
-							<Li>Use Default Calibrations: {Configuration.UseDefaultCalibrations}</Li>
-							<Li>Reference Pan Number: {Configuration.ReferencePanNumber}</Li>
-							<Li>Reference Pan Type: {Configuration.ReferencePanType}</Li>
-							<Li>Company Name: {Configuration.CompanyName}</Li>
-							<Li>Name: {Configuration.Name}</Li>
-							<Li>Type: {Configuration.Type}</Li>
-							<Li>Serial Number: {Configuration.SerialNumber}</Li>
-							<Li>IP Address: {Configuration.IPAddress}</Li>
-							<Li>Location: {Configuration.Location}</Li>
-							<Li>DisplayType: {Configuration.DisplayType}</Li>
-							<Li>Sampling Rate: {Configuration.SamplingRate}</Li>
-							<Li>Gas 1 Type: {Configuration.Gas1Type}</Li>
-							<Li>Gas 2 Type: {Configuration.Gas2Type}</Li>
-							<Li>Gas 3 Type: {Configuration.Gas3Type}</Li>
-							<Li>Gas 4 Type: {Configuration.Gas4Type}</Li>
-							<Li>Total Sample Flow: {Configuration.TotalSampleFlow}</Li>
-							<Li>Channel B Gas Percentage: {Configuration.ChannelBGasPercentage}</Li>
-							<Li>Channel A Selected Gas: {Configuration.ChannelASelectedGas}</Li>
-							<Li>Channel B SelectedGas: {Configuration.ChannelBSelectedGas}</Li>
-							<Li>Thermocouple Type: {Configuration.ThermocoupleType}</Li>
-							<Li>Exotherm Direction: {Configuration.ExothermDirection}</Li>
-							<Li>Sampling Mode: {Configuration.SamplingMode}</Li>
-							<Li>Versions: {Configuration.Versions}</Li>
-							<Li>Calibrations: {Configuration.Calibrations}</Li>
-						</List>
-					{/each}
-				</AccordionItem>
-			</Accordion>
-		</AccordionItem>
-        <AccordionItem>
-            <span slot=header>Log:</span>
-            <Table width='100%' divClass='w-100'>
-                <TableHead>
-                    <TableHeadCell>Type</TableHeadCell>
-                    <TableHeadCell>Description</TableHeadCell>
-                    <TableHeadCell>Created On</TableHeadCell>
-                    <TableHeadCell>Created By</TableHeadCell>
-                </TableHead>
-                <TableBody>
-                    {#each result.Log as entry }
-                        <TableBodyRow>
-                            <TableBodyCell>{ entry.Type }</TableBodyCell>
-                            <TableBodyCell tdClass='px-6 py-4 font-medium'>{ entry.Description }</TableBodyCell>
-                            <TableBodyCell>{ entry.CreatedOn }</TableBodyCell>
-                            <TableBodyCell>{ entry.CreatedBy.Name }</TableBodyCell>
-                        </TableBodyRow>
-                    {/each}
-                </TableBody>
-            </Table>
-        </AccordionItem>
-	</Accordion>
+
+	<div class="divide-y border rounded-lg">
+		<details class="group">
+			<summary class="flex cursor-pointer items-center justify-between px-4 py-3 font-medium hover:bg-muted/50">
+				Sample:
+			</summary>
+			<div class="px-4 py-3">
+				<ul class="list-none space-y-1 text-sm text-muted-foreground">
+					<li>Name: { result.Sample.Name }</li>
+					<li>Mass: { result.Sample.Mass.Value } { result.Sample.Mass.Unit.Name }</li>
+					<li>Pan Number: { result.Sample.PanNumber }</li>
+					<li>Pan Type: { result.Sample.PanType }</li>
+					<li>Notes: {result.Sample.Notes}</li>
+				</ul>
+			</div>
+		</details>
+
+		<details class="group">
+			<summary class="flex cursor-pointer items-center justify-between px-4 py-3 font-medium hover:bg-muted/50">
+				Analyses:
+			</summary>
+		</details>
+
+		<details class="group">
+			<summary class="flex cursor-pointer items-center justify-between px-4 py-3 font-medium hover:bg-muted/50">
+				Procedure: {result.Procedure.Name}
+			</summary>
+			<div class="px-4 py-3">
+				<div class="divide-y border rounded-lg pl-2">
+					<details class="group">
+						<summary class="flex cursor-pointer items-center justify-between px-4 py-3 font-medium hover:bg-muted/50">
+							Configuration:
+						</summary>
+						<div class="px-4 py-3">
+							{#each result.Procedure.Configuration.InstrumentConfigurations as Configuration}
+								<ul class="list-none space-y-1 text-sm text-muted-foreground">
+									<li>Start Experiment After Weight Stabilization: {Configuration.StartExperimentAfterWeightStabilization}</li>
+									<li>Enable Air Cool: {Configuration.EnableAirCool}</li>
+									<li>Air Cool Until Temperature Is Below: {Configuration.AirCoolUntilTemperatureIsBelow}</li>
+									<li>End Of Test Delay: {Configuration.EndOfTestDelay}</li>
+									<li>Use Default Calibrations: {Configuration.UseDefaultCalibrations}</li>
+									<li>Reference Pan Number: {Configuration.ReferencePanNumber}</li>
+									<li>Reference Pan Type: {Configuration.ReferencePanType}</li>
+									<li>Company Name: {Configuration.CompanyName}</li>
+									<li>Name: {Configuration.Name}</li>
+									<li>Type: {Configuration.Type}</li>
+									<li>Serial Number: {Configuration.SerialNumber}</li>
+									<li>IP Address: {Configuration.IPAddress}</li>
+									<li>Location: {Configuration.Location}</li>
+									<li>DisplayType: {Configuration.DisplayType}</li>
+									<li>Sampling Rate: {Configuration.SamplingRate}</li>
+									<li>Gas 1 Type: {Configuration.Gas1Type}</li>
+									<li>Gas 2 Type: {Configuration.Gas2Type}</li>
+									<li>Gas 3 Type: {Configuration.Gas3Type}</li>
+									<li>Gas 4 Type: {Configuration.Gas4Type}</li>
+									<li>Total Sample Flow: {Configuration.TotalSampleFlow}</li>
+									<li>Channel B Gas Percentage: {Configuration.ChannelBGasPercentage}</li>
+									<li>Channel A Selected Gas: {Configuration.ChannelASelectedGas}</li>
+									<li>Channel B SelectedGas: {Configuration.ChannelBSelectedGas}</li>
+									<li>Thermocouple Type: {Configuration.ThermocoupleType}</li>
+									<li>Exotherm Direction: {Configuration.ExothermDirection}</li>
+									<li>Sampling Mode: {Configuration.SamplingMode}</li>
+									<li>Versions: {Configuration.Versions}</li>
+									<li>Calibrations: {Configuration.Calibrations}</li>
+								</ul>
+							{/each}
+						</div>
+					</details>
+				</div>
+			</div>
+		</details>
+
+		<details class="group">
+			<summary class="flex cursor-pointer items-center justify-between px-4 py-3 font-medium hover:bg-muted/50">
+				Log:
+			</summary>
+			<div class="px-4 py-3 overflow-x-auto">
+				<table class="w-full text-sm text-left text-muted-foreground">
+					<thead class="text-xs text-foreground uppercase bg-muted">
+						<tr>
+							<th class="px-4 py-2">Type</th>
+							<th class="px-4 py-2">Description</th>
+							<th class="px-4 py-2">Created On</th>
+							<th class="px-4 py-2">Created By</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each result.Log as entry}
+							<tr class="border-b hover:bg-muted/30">
+								<td class="px-4 py-2">{ entry.Type }</td>
+								<td class="px-6 py-4 font-medium">{ entry.Description }</td>
+								<td class="px-4 py-2">{ entry.CreatedOn }</td>
+								<td class="px-4 py-2">{ entry.CreatedBy.Name }</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</details>
+	</div>
 </div>
 
 <style>

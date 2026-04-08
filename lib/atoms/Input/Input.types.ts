@@ -102,4 +102,24 @@ export interface InputProps {
    * Help text to display
    */
   helpText?: string;
+
+  /**
+   * Native input event handler
+   */
+  oninput?: (event: Event) => void;
+
+  /**
+   * Native change event handler
+   */
+  onchange?: (event: Event) => void;
+
+  /**
+   * Native focus event handler
+   */
+  onfocus?: (event: FocusEvent) => void;
+
+  /**
+   * Native blur event handler
+   */
+  onblur?: (event: FocusEvent) => void;
 }

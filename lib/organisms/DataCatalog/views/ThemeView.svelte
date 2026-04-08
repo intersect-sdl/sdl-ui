@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { Label, Input, Span } from "flowbite-svelte";
 
   let property = "dcat:theme";
   let { theme = $bindable() } = $props();
@@ -7,10 +6,10 @@
 
 <div class="pb-2">
   <div class="flex pb-2">
-    <Label class="grow" for={property}>Theme / Category</Label>
-    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+    <label class="grow text-sm font-medium text-foreground" for={property}>Theme / Category</label>
+    <span class="flex-none px-1.5 py-0.5 text-xs font-mono bg-muted text-muted-foreground rounded">{property}</span>
   </div>
-  <Input property={property} id={property} type="text" bind:value={theme} class="border" />
+  <input name={property} id={property} type="text" bind:value={theme} class="block w-full border border-input rounded-lg px-3 py-2 text-sm bg-background text-foreground focus:ring-2 focus:ring-ring/20 focus:outline-none" />
 </div>
 
 <style></style>

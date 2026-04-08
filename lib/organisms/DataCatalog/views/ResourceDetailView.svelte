@@ -44,8 +44,6 @@
   import { QualifiedAttributionView } from "$lib/Prov";
 
   import ResourceHeader from "$lib/Resource/ResourceHeader.svelte";
-  import { Toolbar, ToolbarButton, ToolbarGroup } from "flowbite-svelte";
-  import { CirclePlusOutline, EnvelopeOutline, ImageOutline } from "flowbite-svelte-icons";
 </script>
 
 <article typeof="dcat:Catalog" about={catalog.uri} class="p-4">

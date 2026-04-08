@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { Label, Input, Span } from "flowbite-svelte";
   
   let property = "dcterms:hasPart"
   let { hasPart = $bindable() } = $props();
@@ -8,9 +7,9 @@
   <div class="pb-2">
     <div class="flex pb-2">
       <Label for={property} class="grow">has Part</Label>
-      <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+      <span class="flex-none px-1.5 py-0.5 text-xs font-mono bg-muted text-muted-foreground rounded">{property}</span>
     </div>
-    <Input property={property} id={property} type="text" bind:value={hasPart} class="border" />
+    <input name={property} id={property} type="text" bind:value={hasPart} class="block w-full border border-input rounded-lg px-3 py-2 text-sm bg-background text-foreground focus:ring-2 focus:ring-ring/20 focus:outline-none" />
   </div>
   
   <style></style>

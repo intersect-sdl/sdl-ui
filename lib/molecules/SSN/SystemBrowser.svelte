@@ -1,6 +1,5 @@
 <script lang="ts">
   import "$lib/components.css";
-  import { Heading, List, Li } from "flowbite-svelte";
   import { Catalog } from "@sdl/rdf/vocab/dcat";
 
   import ResourceHeader from "$lib/molecules/Resource/ResourceHeader.svelte";

@@ -11,7 +11,7 @@
     }
 
 	let { data, idToken, accessToken, refreshToken }: { data: User, idToken: string, accessToken: string, refreshToken: string } = $props();
-	import { Button } from "flowbite-svelte";
+	import Button from "$lib/atoms/Button/Button.svelte";
 	import { jwtDecode } from 'jwt-decode';
 	import { onMount } from 'svelte';
 
@@ -37,7 +37,7 @@
 				<div>{data.user?.email}</div>
 				<div>{data.user?.name}</div>
 			</div>
-			<Button size="small" label="Log out" />
+			<Button variant="primary" size="sm">Log out</Button>
 
 			<div>
 				<div class="mt-4 text-left">
@@ -86,7 +86,7 @@
 	{:else}
 		<div>
 			<div class="text-p2blue-700 mb-6 text-2xl">Not authenticated.</div>
-			<Button size="small" label="Log in" />
+			<Button variant="primary" size="sm">Log in</Button>
 		</div>
 	{/if}
 </div>

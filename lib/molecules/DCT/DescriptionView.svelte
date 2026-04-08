@@ -1,18 +1,21 @@
 <script lang="ts">
-  //import { onMount } from "svelte";
-  //import { writable } from "svelte/store";
-  import { Button, Label, Span, Textarea } from "flowbite-svelte";
-
   let property = "dcterms:description"
   let {description = $bindable() } = $props();
 </script>
 
 <div class="pb-2">
-  <div class="flex pb-2">
-    <Label for={property} class="grow">Description</Label>
-    <Span class="flex-none px-1 py-1 text-xs bg-gray-200 rounded-lg">{property}</Span>
+  <div class="flex items-center pb-2">
+    <label for={property} class="grow text-sm font-medium text-foreground">Description</label>
+    <span class="flex-none px-1.5 py-0.5 text-xs font-mono bg-muted text-muted-foreground rounded">{property}</span>
   </div>
-  <Textarea property={property} id={property} rows={3} placeholder="Description" bind:value={description} class="border col-span-3 textarea"></Textarea>
+  <textarea
+    name={property}
+    id={property}
+    rows={3}
+    placeholder="Description"
+    bind:value={description}
+    class="block w-full border border-input rounded-lg px-3 py-2 text-sm bg-background text-foreground focus:ring-2 focus:ring-ring/20 focus:outline-none resize-y"
+  ></textarea>
 </div>
 
 <style></style>

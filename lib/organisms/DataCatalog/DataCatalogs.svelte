@@ -4,7 +4,7 @@
 
   // ui components
   import ResourceHeader from "$lib/molecules/Resource/ResourceHeader.svelte";
-  import { Spinner } from "flowbite-svelte";
+  import Spinner from "$lib/atoms/Spinner/Spinner.svelte";
   import CatalogSidebar from './CatalogSidebar.svelte';
   import CatalogDetailView from "./views/CatalogDetailView.svelte";
 
@@ -14,7 +14,7 @@
 <div xmlns:dcat="http://www.w3.org/ns/dcat#" xmlns:dcterms="http://purl.org/dc/terms/">
   {#await catalogPromise}
     <div class="text-center size-14">
-      <Spinner size="8" />
+      <Spinner size="lg" class="mx-auto" />
     </div>
   {:then catalog: Catalog}
     <article typeof="dcat:Catalog" about={catalog.uri}>
