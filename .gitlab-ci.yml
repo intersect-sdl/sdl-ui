@@ -34,7 +34,7 @@ variables:
 
 # Reusable pnpm install step (YAML anchor).
 .pnpm-install: &pnpm-install
-  - npm install --global pnpm@${PNPM_VERSION} --no-fund --quiet
+  - npm install pnpm@${PNPM_VERSION} --no-fund --quiet
   - pnpm config set store-dir "${PNPM_STORE_DIR}"
   - pnpm install --frozen-lockfile
 
