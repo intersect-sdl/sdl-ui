@@ -1,7 +1,16 @@
 <script lang="ts">
   import "$lib/components.css";
   import Header from "../../molecules/Header/Header.svelte";
-  import Sidebar from "../../molecules/Sidebar/Sidebar.svelte";
+  import {
+    SidebarProvider,
+    Sidebar,
+    SidebarContent,
+    SidebarHeader,
+    SidebarGroup,
+    SidebarMenu,
+    SidebarMenuItem,
+    SidebarMenuButton,
+  } from "$lib/components/ui/sidebar/index.js";
   import DataGrid from "../../organisms/DataGrid/DataGrid.svelte";
   import * as d3 from "d3";
 
@@ -27,7 +36,22 @@
   <Header />
 
   <div class="flex flex-nowrap w-full overflow-hidden">
-    <Sidebar class="flex-none"/>
+    <SidebarProvider>
+      <Sidebar collapsible="none" class="flex-none">
+        <SidebarHeader>
+          <span class="text-lg font-semibold px-2">Logo</span>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="/">Home</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
 
     <main class="p-4 flex-1 overflow-hidden">
       <div class="p-4 border-2 border-gray-200 border-dashed rounded-lg dark:border-gray-700 mt-1 overflow-hidden">
