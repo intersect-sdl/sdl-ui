@@ -12,20 +12,15 @@ const config: StorybookConfig = {
     name: "@storybook/sveltekit",
     options: {},
   },
-  // staticDirs: ["../static"],
-  // async viteFinal(config) {
-  //   // Handle Node.js module compatibility issues
-  //   config.define = {
-  //     ...config.define,
-  //     global: 'globalThis',
-  //   };
-    
-  //   config.optimizeDeps = {
-  //     ...config.optimizeDeps,
-  //     include: ['xml2js'],
-  //   };
-
-  //   return config;
-  // },
+  async viteFinal(config) {
+    config.optimizeDeps = {
+      ...config.optimizeDeps,
+      include: [
+        ...(config.optimizeDeps?.include ?? []),
+        '@xyflow/svelte',
+      ],
+    };
+    return config;
+  },
 };
 export default config;
