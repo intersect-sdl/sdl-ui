@@ -1191,6 +1191,18 @@
   /* Border radius base unit (used by shadcn components) */
   --radius: 0.5rem;
 
+  /* Sidebar */
+  --sidebar-background: #f8f9fa;
+  --sidebar-foreground: #161f24;
+  --sidebar-primary: #04682a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9f3fa;
+  --sidebar-accent-foreground: #161f24;
+  --sidebar-border: #d2d2d2;
+  --sidebar-ring: #04682a;
+  --sidebar-width: 16rem;
+  --sidebar-width-icon: 3rem;
+
   /* Status colours */
   --success: #04682a;
   --warning: #b36000;
@@ -1228,6 +1240,15 @@
 
   --success: #44c430;
   --warning: #ffb800;
+
+  --sidebar-background: #1e1e1e;
+  --sidebar-foreground: #f1f1f1;
+  --sidebar-primary: #44c430;
+  --sidebar-primary-foreground: #001709;
+  --sidebar-accent: #2c2c2c;
+  --sidebar-accent-foreground: #f1f1f1;
+  --sidebar-border: #4a4a4a;
+  --sidebar-ring: #44c430;
 }
 
 /* Dark theme variables */
