@@ -7,3 +7,4 @@ export * from './views/dct/index.js';
 export * from './views/foaf/index.js';
 export * from './views/ordl/index.js';
 export * from './views/prov/index.js';
+export * from './views/ssn/index.js';

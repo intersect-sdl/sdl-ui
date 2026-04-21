@@ -1,32 +1,29 @@
-import SSNPlatform from "./Platform.svelte";
+import PlatformEditor from "./PlatformEditor.svelte";
 import type { Meta, StoryObj } from "@storybook/sveltekit";
 
-
-const meta: Meta<SSNPlatform> = {
-  title: "SDL/SSN/Platform",
-  component: SSNPlatform,
+const meta: Meta<PlatformEditor> = {
+  title: "SDL/SSN/Platform Editor",
+  component: PlatformEditor,
   parameters: {
     layout: "fullscreen",
   },
 };
 
 export default meta;
-type Story = StoryObj<SSNPlatform>;
+type Story = StoryObj<PlatformEditor>;
 
 export const Default: Story = {
   name: "Default View",
   args: {},
 };
 
-
-
 export const WithPrefilledPlatform: Story = {
   name: "Prefilled Platform Info",
   args: {
     platform: {
-      "@id": "`http://example.org/platforms/ffb309db-65fc-4f0a-b1d9-c1be4dbb6544`",
+      "@id": "http://example.org/platforms/ffb309db-65fc-4f0a-b1d9-c1be4dbb6544",
       "@type": "sosa:Platform",
-      "rdfs:label": `Platform ffb309db-65fc-4f0a-b1d9-c1be4dbb6544`,
+      "rdfs:label": "Platform ffb309db-65fc-4f0a-b1d9-c1be4dbb6544",
       name: "Test Platform",
       description: "Used for materials characterization",
       iri: "http://example.org/platforms/test",

@@ -31,6 +31,9 @@ const FOAF = "http://xmlns.com/foaf/0.1/";
 const PROV = "http://www.w3.org/ns/prov#";
 const ADMS = "http://www.w3.org/ns/adms#";
 const ODRL = "http://www.w3.org/ns/odrl/2/";
+const RDFS = "http://www.w3.org/2000/01/rdf-schema#";
+const SSN = "http://www.w3.org/ns/ssn/";
+const SOSA = "http://www.w3.org/ns/sosa/";
 
 /** Helper used while hand-curating; will be removed once generated. */
 function p(
@@ -234,6 +237,146 @@ export const PREDICATES: Record<string, PredicateMeta> = {
     true,
     "A collection of data the service can distribute.",
   ),
+
+  // --- rdfs -------------------------------------------------------
+  label: p("Label", "rdfs:label", RDFS + "label", "lang", true, "A human-readable name."),
+  comment: p("Comment", "rdfs:comment", RDFS + "comment", "lang", true, "A human-readable description."),
+
+  // --- ssn / sosa -------------------------------------------------
+  // SOSA Sensor / Platform methods expose these as URI lists.
+  observes: p(
+    "Observes",
+    "ssn:observes",
+    SSN + "observes",
+    "link",
+    true,
+    "The Property the Sensor is capable of observing.",
+  ),
+  madeObservation: p(
+    "Made observation",
+    "sosa:madeObservation",
+    SOSA + "madeObservation",
+    "link",
+    true,
+    "Relation between a Sensor and an Observation made by the Sensor.",
+  ),
+  hosts: p(
+    "Hosts",
+    "ssn:hosts",
+    SSN + "hosts",
+    "link",
+    true,
+    "Relation between a Platform and the Sensors, Actuators, Samplers, and Systems it hosts.",
+  ),
+  hasSubPlatform: p(
+    "Sub-platforms",
+    "ssn:hasSubPlatform",
+    SSN + "hasSubPlatform",
+    "link",
+    true,
+    "Platforms that are part of this Platform.",
+  ),
+  // SOSA Observation
+  madeBySensor: p(
+    "Made by sensor",
+    "sosa:madeBySensor",
+    SOSA + "madeBySensor",
+    "link",
+    false,
+    "The Sensor that made the Observation.",
+  ),
+  hasFeatureOfInterest: p(
+    "Feature of interest",
+    "sosa:hasFeatureOfInterest",
+    SOSA + "hasFeatureOfInterest",
+    "link",
+    false,
+    "The FeatureOfInterest the Observation is about.",
+  ),
+  observedProperty: p(
+    "Observed property",
+    "sosa:observedProperty",
+    SOSA + "observedProperty",
+    "link",
+    false,
+    "The Property that was observed.",
+  ),
+  hasResult: p(
+    "Result",
+    "sosa:hasResult",
+    SOSA + "hasResult",
+    "link",
+    false,
+    "The Result of the Observation.",
+  ),
+  hasSimpleResult: p(
+    "Simple result",
+    "sosa:hasSimpleResult",
+    SOSA + "hasSimpleResult",
+    "text",
+    false,
+    "A simple literal result value of the Observation.",
+  ),
+  resultTime: p(
+    "Result time",
+    "sosa:resultTime",
+    SOSA + "resultTime",
+    "date",
+    false,
+    "The result time when the Observation was made.",
+  ),
+  phenomenonTime: p(
+    "Phenomenon time",
+    "sosa:phenomenonTime",
+    SOSA + "phenomenonTime",
+    "date",
+    false,
+    "The time the Result applies to the FeatureOfInterest.",
+  ),
+  usedProcedure: p(
+    "Used procedure",
+    "sosa:usedProcedure",
+    SOSA + "usedProcedure",
+    "link",
+    false,
+    "The Procedure used to make the Observation.",
+  ),
+  wasOriginatedBy: p(
+    "Originated by",
+    "ssn:wasOriginatedBy",
+    SSN + "wasOriginatedBy",
+    "link",
+    false,
+    "The Stimulus that triggered the Observation.",
+  ),
+  // SSN Property
+  isPropertyOf: p(
+    "Is property of",
+    "rdfs:isPropertyOf",
+    RDFS + "isPropertyOf",
+    "link",
+    true,
+  ),
+  isObservedBy: p(
+    "Is observed by",
+    "sosa:isObservedBy",
+    SOSA + "isObservedBy",
+    "link",
+    true,
+  ),
+
+  // --- prov-o (additional) ----------------------------------------
+  atLocation: p("Location", "prov:atLocation", PROV + "atLocation", "link", false),
+  startedAtTime: p("Started at", "prov:startedAtTime", PROV + "startedAtTime", "date", false),
+  endedAtTime: p("Ended at", "prov:endedAtTime", PROV + "endedAtTime", "date", false),
+  used: p("Used", "prov:used", PROV + "used", "link", true),
+  wasInformedBy: p("Informed by", "prov:wasInformedBy", PROV + "wasInformedBy", "link", true),
+  wasInfluencedBy: p("Influenced by", "prov:wasInfluencedBy", PROV + "wasInfluencedBy", "link", true),
+  actedOnBehalfOf: p("Acted on behalf of", "prov:actedOnBehalfOf", PROV + "actedOnBehalfOf", "link", true),
+  wasAttributedTo: p("Attributed to", "prov:wasAttributedTo", PROV + "wasAttributedTo", "link", true),
+  wasDerivedFrom: p("Derived from", "prov:wasDerivedFrom", PROV + "wasDerivedFrom", "link", true),
+  generatedAtTime: p("Generated at", "prov:generatedAtTime", PROV + "generatedAtTime", "date", false),
+  invalidatedAtTime: p("Invalidated at", "prov:invalidatedAtTime", PROV + "invalidatedAtTime", "date", false),
 };
 
 /**

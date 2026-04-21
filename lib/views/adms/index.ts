@@ -1,4 +1,4 @@
-import Status from "./Status.svelte";
-import VersionNotes from "./VersionNotes.svelte";
+// ADMS single-property wrappers have been retired.
+// Use `<PropertyDisplay key="...">` from `$lib/views/resource` instead.
+export {};
 
-export { Status, VersionNotes }
