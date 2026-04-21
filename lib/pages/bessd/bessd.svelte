@@ -1,6 +1,6 @@
 <script lang="ts">
   import "$lib/components.css";
-  import Header from "../../molecules/Header/Header.svelte";
+  import Header from "$lib/components/ui/header/Header.svelte";
   import {
     SidebarProvider,
     Sidebar,
@@ -11,7 +11,7 @@
     SidebarMenuItem,
     SidebarMenuButton,
   } from "$lib/components/ui/sidebar/index.js";
-  import DataGrid from "../../organisms/DataGrid/DataGrid.svelte";
+  import DataGrid from "$lib/features/data-grid/DataGrid.svelte";
   import * as d3 from "d3";
 
   const dataFiles = ["/Poplar_VOC_GWAS_Traits_V7.csv", "/Poplar_VOC_ModelValidation_2025_Notebook.csv"];

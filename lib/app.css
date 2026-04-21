@@ -1,0 +1,3 @@
+/* Re-export shim. The canonical stylesheet is `components.css`.
+   Kept so existing `import "$lib/app.css"` references continue to work. */
+@import './components.css';
