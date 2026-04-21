@@ -13,6 +13,19 @@ export default defineWorkspace([
   'vite.config.ts',
   {
     extends: 'vite.config.ts',
+    resolve: {
+      conditions: ['browser'],
+    },
+    test: {
+      name: 'unit',
+      environment: 'jsdom',
+      globals: true,
+      include: ['tests/**/*.{test,spec}.{ts,js}'],
+      setupFiles: ['tests/setup.ts'],
+    },
+  },
+  {
+    extends: 'vite.config.ts',
     plugins: [
       // The plugin will run tests for the stories defined in your Storybook config
       // See options at: https://storybook.js.org/docs/writing-tests/test-addon#storybooktest
