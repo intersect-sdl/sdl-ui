@@ -12,11 +12,16 @@
 
   let { sensor }: { sensor: SOSASensor } = $props();
 
-  // SOSASensor exposes observes/madeObservation via getters, not
-  // defineRDFProperty, so we project them into plain arrays of URIs
-  // that PropertyDisplay can render as links.
-  const observes = $derived(sensor.getObservables());
-  const madeObservation = $derived(sensor.getObservations());
+  // SOSASensor exposes `observes` / `madeObservation` / `label` /
+  // `comment` as declarative `defineRDFProperty` accessors (returning
+  // string[]), so `PropertyDisplay` can read them directly.
+  type SensorFields = {
+    observes: string[];
+    madeObservation: string[];
+    label: string[];
+    comment: string[];
+  };
+  const s = $derived(sensor as unknown as SensorFields);
 </script>
 
 <article typeof="sosa:Sensor" about={sensor.uri} class="space-y-6">
@@ -26,12 +31,12 @@
     </Card.Header>
     <Card.Content>
       <PropertyList aria-labelledby="sensor-overview-heading">
-        <PropertyDisplay key="observes" value={observes} />
-        <PropertyDisplay key="madeObservation" value={madeObservation} />
+        <PropertyDisplay key="observes" value={s.observes} />
+        <PropertyDisplay key="madeObservation" value={s.madeObservation} />
       </PropertyList>
       <RareProperties title="More details">
-        <PropertyDisplay key="label" value={(sensor as unknown as { label?: unknown }).label} hideEmpty />
-        <PropertyDisplay key="comment" value={(sensor as unknown as { comment?: unknown }).comment} hideEmpty />
+        <PropertyDisplay key="label" value={s.label} hideEmpty />
+        <PropertyDisplay key="comment" value={s.comment} hideEmpty />
       </RareProperties>
     </Card.Content>
   </Card.Root>
