@@ -4,7 +4,9 @@
 
 export interface ListItemProps {
   /**
-   * Optional href; when provided the item renders as a card-wrapped anchor.
+   * Optional href; when provided the item renders as an anchor (using the
+   * shadcn Item primitive's `child` snippet) so it picks up Item's built-in
+   * `[a]:hover` styling.
    */
   href?: string;
 
@@ -20,17 +22,29 @@ export interface ListItemProps {
   selected?: boolean;
 
   /**
-   * RDFa typeof attribute for the wrapping element (e.g. "dcat:Dataset").
+   * Visual variant passed through to shadcn Item.
+   * Falls back to the default supplied by the parent List, then "outline".
+   */
+  variant?: "default" | "outline" | "muted";
+
+  /**
+   * Size passed through to shadcn Item.
+   * Falls back to the default supplied by the parent List, then "default".
+   */
+  size?: "default" | "sm" | "xs";
+
+  /**
+   * RDFa typeof attribute for the rendered element (e.g. "dcat:Dataset").
    */
   typeof?: string;
 
   /**
-   * RDFa about attribute for the wrapping element (typically the resource URI).
+   * RDFa about attribute for the rendered element (typically the resource URI).
    */
   about?: string;
 
   /**
-   * Additional CSS classes applied to the Card root.
+   * Additional CSS classes applied to the Item root.
    */
   class?: string;
 }

@@ -2,6 +2,8 @@
  * Types for List component
  */
 
+export type ListLayout = "list" | "grid" | "stack" | "inline";
+
 export interface ListProps {
   /**
    * Section heading shown above the list (e.g. "Datasets").
@@ -17,11 +19,12 @@ export interface ListProps {
 
   /**
    * Layout for the list items.
-   * - "grid": responsive 2-column grid (default)
-   * - "stack": single-column stack
-   * - "inline": horizontal wrap
+   * - "list":   single-column traditional list (bordered, divided rows) — default
+   * - "grid":   responsive 2-column grid of card-style items
+   * - "stack":  single-column stack of card-style items (no dividers)
+   * - "inline": horizontal wrap (chip/tag style)
    */
-  layout?: "grid" | "stack" | "inline";
+  layout?: ListLayout;
 
   /**
    * Empty-state text shown when no items are rendered.

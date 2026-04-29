@@ -43,7 +43,7 @@
         <h2 class="text-xl font-semibold">Distributions</h2>
       </Card.Header>
       <Card.Content>
-        <List vocabTerm="dcat:distribution" layout="stack" empty="No distributions.">
+        <List vocabTerm="dcat:distribution" layout="list" empty="No distributions.">
           {#each dataset.distribution as item (item.uri ?? item.identifier ?? item.title)}
             <ListItem
               href={item.getLink()}

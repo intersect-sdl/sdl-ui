@@ -1,8 +1,9 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { ListItemProps } from "./ListItem.types";
-  import * as Card from "$lib/components/ui/card";
+  import * as Item from "$lib/components/ui/item";
   import { cn } from "$lib/utils/cn.js";
+  import { getListContext } from "./context.js";
 
   type Props = ListItemProps & {
     children: Snippet;
@@ -12,36 +13,59 @@
     href,
     onclick,
     selected = false,
+    variant,
+    size,
     typeof: typeofAttr,
     about,
     class: className,
     children,
   }: Props = $props();
 
-  const cardClasses = $derived(
+  const ctx = getListContext();
+  const resolvedVariant = $derived(variant ?? ctx?.variant ?? "outline");
+  const resolvedSize = $derived(size ?? ctx?.size ?? "default");
+
+  const itemClass = $derived(
     cn(
-      "focus-within:ring-ring transition-colors focus-within:ring-2 focus-within:ring-offset-2",
-      selected ? "bg-accent/40 ring-ring ring-1" : "hover:bg-accent",
+      selected && "bg-accent/40 ring-ring ring-1",
       className,
     ),
   );
 </script>
 
-<li typeof={typeofAttr} {about}>
-  <Card.Root class={cardClasses}>
-    <Card.Content class="p-4">
-      {#if href}
-        <a
-          {href}
-          {onclick}
-          aria-current={selected ? "true" : undefined}
-          class="block min-h-11 focus:outline-none"
-        >
-          {@render children()}
-        </a>
-      {:else}
-        {@render children()}
-      {/if}
-    </Card.Content>
-  </Card.Root>
-</li>
+{#snippet asLink({ props }: { props: Record<string, unknown> & { children?: Snippet } })}
+  <a
+    {href}
+    {onclick}
+    aria-current={selected ? "true" : undefined}
+    typeof={typeofAttr}
+    {about}
+    {...props}
+  >
+    {@render props.children?.()}
+  </a>
+{/snippet}
+
+{#if href}
+  <Item.Root
+    variant={resolvedVariant}
+    size={resolvedSize}
+    class={itemClass}
+    role="listitem"
+    child={asLink}
+  >
+    {@render children()}
+  </Item.Root>
+{:else}
+  <Item.Root
+    variant={resolvedVariant}
+    size={resolvedSize}
+    class={itemClass}
+    role="listitem"
+    typeof={typeofAttr}
+    {about}
+  >
+    {@render children()}
+  </Item.Root>
+{/if}
+

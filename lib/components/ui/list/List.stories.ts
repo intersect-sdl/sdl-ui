@@ -42,17 +42,22 @@ const meta = {
     docs: {
       description: {
         component: [
-          "A composable list primitive built on shadcn-svelte `Card` + `Badge`.",
+          "A composable list primitive built on the shadcn-svelte `Item` block.",
           "",
           "**Composition:**",
-          "- `List` renders a section with optional heading, vocabulary `Badge`, and layout (`grid` / `stack` / `inline`).",
-          "- `ListItem` renders a Card-wrapped `<li>` with optional `href`, `selected` state, and RDFa `typeof`/`about` pass-through.",
+          "- `List` renders a section with optional heading + vocabulary `Badge` and an outer container whose layout is selected by the `layout` prop:",
+          "  - `list` (default) — bordered, divided single-column rows. Container owns the chrome; rows are borderless `Item`s.",
+          "  - `grid` — responsive 2-column grid of `outline` `Item` cards.",
+          "  - `stack` — single-column stack of `outline` `Item` cards (no dividers).",
+          "  - `inline` — chip/tag wrap (`muted`/`sm` `Item`s).",
+          "- `ListItem` renders a shadcn `Item.Root`. When `href` is provided it uses Item's `child` snippet to render as an `<a>`, picking up the built-in `[a]:hover:bg-muted` treatment.",
+          "- `List` pushes per-layout `variant`/`size` defaults to its `ListItem` children via Svelte context; individual items can override.",
           "- Items are provided via the `children` snippet — `List` does not own the item shape.",
           "",
           "Used by the DCAT detail views (`CatalogDetailView`, `DatasetDetailView`) to render dataset, service, sub-catalog, resource, and distribution collections.",
           "",
           "```svelte",
-          "<List title=\"Datasets\" vocabTerm=\"dcat:dataset\" empty=\"No datasets.\">",
+          "<List title=\"Datasets\" vocabTerm=\"dcat:dataset\" layout=\"list\" empty=\"No datasets.\">",
           "  {#each datasets as item (item.uri)}",
           "    <ListItem href={item.getLink()} selected={item.uri === selectedUri}>",
           "      <span property=\"dct:title\" class=\"font-medium\">{item.title}</span>",
@@ -75,8 +80,9 @@ const meta = {
     },
     layout: {
       control: { type: "select" },
-      options: ["grid", "stack", "inline"],
-      description: "Item layout: 2-column responsive grid, single-column stack, or horizontal wrap.",
+      options: ["list", "grid", "stack", "inline"],
+      description:
+        "Item layout: traditional bordered+divided list (default), 2-col card grid, single-column card stack, or chip wrap.",
     },
     empty: {
       control: "text",
@@ -86,13 +92,44 @@ const meta = {
       control: "boolean",
       description: "(Demo only) render each item's description below its title.",
     },
+    itemVariant: {
+      control: { type: "select" },
+      options: [undefined, "default", "outline", "muted"],
+      description:
+        "Override the shadcn Item variant inherited from the parent List layout.",
+    },
+    itemSize: {
+      control: { type: "select" },
+      options: [undefined, "default", "sm", "xs"],
+      description:
+        "Override the shadcn Item size inherited from the parent List layout.",
+    },
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const List_: Story = {
+  name: "List (default)",
+  args: {
+    title: "Datasets",
+    vocabTerm: "dcat:dataset",
+    layout: "list",
+    items: datasetItems,
+    showDescriptions: true,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Traditional single-column list. The container owns the border and dividers; each row is a borderless shadcn `Item`. Anchors get the built-in `[a]:hover:bg-muted` treatment from `Item`.",
+      },
+    },
+  },
+};
+
+export const Grid: Story = {
   args: {
     title: "Datasets",
     vocabTerm: "dcat:dataset",
@@ -118,13 +155,21 @@ export const Inline: Story = {
     layout: "inline",
     items: tagItems,
   },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Compact chips (`Item` variant `muted`, size `sm`) used for keyword/tag collections.",
+      },
+    },
+  },
 };
 
 export const WithSelection: Story = {
   args: {
     title: "Datasets",
     vocabTerm: "dcat:dataset",
-    layout: "grid",
+    layout: "list",
     items: datasetItems,
   },
   parameters: {
@@ -141,7 +186,7 @@ export const NoBadge: Story = {
   args: {
     title: "Members",
     vocabTerm: undefined,
-    layout: "grid",
+    layout: "list",
     items: datasetItems,
   },
 };
@@ -150,7 +195,7 @@ export const NoTitle: Story = {
   args: {
     title: undefined,
     vocabTerm: undefined,
-    layout: "grid",
+    layout: "list",
     items: datasetItems,
   },
   parameters: {
@@ -166,7 +211,7 @@ export const Empty: Story = {
   args: {
     title: "Datasets",
     vocabTerm: "dcat:dataset",
-    layout: "grid",
+    layout: "list",
     empty: "No datasets in this catalog yet.",
     items: [],
   },
