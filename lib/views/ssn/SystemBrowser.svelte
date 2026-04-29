@@ -3,7 +3,7 @@
   import { Catalog } from "@sdl/rdf/vocab/dcat";
 
   import ResourceHeader from "$lib/views/resource/ResourceHeader.svelte";
-  import CatalogDetailView from "$lib/views/dcat/views/CatalogDetailView.svelte";
+  import CatalogDetailView from "$lib/views/dcat/CatalogDetailView.svelte";
   import CatalogSidebar from '$lib/views/dcat/CatalogSidebar.svelte';
   
   //let catalogPromise: Promise<Catalog> = fetchCatalog()

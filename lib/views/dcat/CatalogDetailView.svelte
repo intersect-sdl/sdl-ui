@@ -1,15 +1,11 @@
 <script lang="ts">
   import "$lib/app.css";
   import "$lib/components.css";
-  import { Catalog } from "@sdl/rdf/vocab/dcat";
+  import { Catalog, Dataset } from "@sdl/rdf/vocab/dcat";
 
   import * as Card from "$lib/components/ui/card";
   import { Separator } from "$lib/components/ui/separator";
-
-  import CatalogListView from "./CatalogListView.svelte";
-  import DatasetListView from "./DatasetListView.svelte";
-  import ServiceListView from "./ServiceListView.svelte";
-  import ResourceListView from "./ResourceListView.svelte";
+  import { List, ListItem } from "$lib/components/ui/list";
 
   import {
     PropertyDisplay,
@@ -17,7 +13,33 @@
     RareProperties,
   } from "$lib/views/resource";
 
-  let { catalog }: { catalog: Catalog } = $props();
+  type Props = {
+    catalog: Catalog;
+    selectedCatalogUri?: string;
+    selectedDatasetUri?: string;
+    onSelectCatalog?: (catalog: Catalog) => void;
+    onSelectDataset?: (dataset: Dataset, catalog: Catalog) => void;
+  };
+
+  let {
+    catalog,
+    selectedCatalogUri,
+    selectedDatasetUri,
+    onSelectCatalog,
+    onSelectDataset,
+  }: Props = $props();
+
+  function selectCatalog(event: MouseEvent, item: Catalog): void {
+    if (!onSelectCatalog) return;
+    event.preventDefault();
+    onSelectCatalog(item);
+  }
+
+  function selectDataset(event: MouseEvent, item: Dataset): void {
+    if (!onSelectDataset) return;
+    event.preventDefault();
+    onSelectDataset(item, catalog);
+  }
 </script>
 
 <div typeof="dcat:Catalog" about={catalog.uri} class="space-y-6">
@@ -51,25 +73,57 @@
     <Card.Content class="space-y-6">
       {#if catalog.dataset?.length}
         <section id="datasets" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-          <DatasetListView datasets={catalog.dataset} />
+          <List title="Datasets" vocabTerm="dcat:dataset" empty="No datasets.">
+            {#each catalog.dataset as item (item.uri ?? item.title)}
+              <ListItem
+                href={item.getLink()}
+                selected={item.uri === selectedDatasetUri}
+                onclick={(event) => selectDataset(event, item)}
+              >
+                <span property="dct:title" class="font-medium">{item.title}</span>
+              </ListItem>
+            {/each}
+          </List>
         </section>
       {/if}
       {#if catalog.service?.length}
         <Separator />
         <section id="services" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-          <ServiceListView service={catalog.service} />
+          <List title="Services" vocabTerm="dcat:service" empty="No services.">
+            {#each catalog.service as item (item.uri ?? item.title)}
+              <ListItem href={item.getLink()}>
+                <span property="dct:title" class="font-medium">{item.title}</span>
+              </ListItem>
+            {/each}
+          </List>
         </section>
       {/if}
       {#if catalog.catalog?.length}
         <Separator />
         <section id="sub-catalogs" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-          <CatalogListView catalogs={catalog.catalog} />
+          <List title="Catalogs" vocabTerm="dcat:catalog" empty="No catalogs.">
+            {#each catalog.catalog as item (item.uri ?? item.title)}
+              <ListItem
+                href={item.getLink()}
+                selected={item.uri === selectedCatalogUri}
+                onclick={(event) => selectCatalog(event, item)}
+              >
+                <span property="dct:title" class="font-medium">{item.title}</span>
+              </ListItem>
+            {/each}
+          </List>
         </section>
       {/if}
       {#if catalog.resource?.length}
         <Separator />
         <section id="resources" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-          <ResourceListView resources={catalog.resource} />
+          <List title="Resources" vocabTerm="dcat:resource" empty="No resources.">
+            {#each catalog.resource as item (item.uri ?? item.title)}
+              <ListItem href={item.getLink()}>
+                <span property="dct:title" class="font-medium">{item.title}</span>
+              </ListItem>
+            {/each}
+          </List>
         </section>
       {/if}
       {#if !catalog.dataset?.length && !catalog.service?.length && !catalog.catalog?.length && !catalog.resource?.length}

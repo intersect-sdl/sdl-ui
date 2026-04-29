@@ -1,25 +1,34 @@
 <script lang="ts">
   import { onMount, onDestroy } from "svelte";
-  import { Database, FileText, Folder, Layers, Server } from "lucide-svelte";
-  import { ScrollArea } from "$lib/components/ui/scroll-area";
+  import type { Component } from "svelte";
+  import { FileText, Folder, Layers, Server, Table } from "lucide-svelte";
 
-  type Catalog = {
-    catalog?: { length?: number }[];
-    dataset?: { length?: number }[];
-    service?: { length?: number }[];
-    resource?: { length?: number }[];
-    record?: { length?: number }[];
+  import {
+    SidebarGroup,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarSeparator,
+  } from "$lib/components/ui/sidebar";
+  import { cn } from "$lib/utils/cn.js";
+
+  type CatalogLike = {
+    catalog?: unknown[];
+    dataset?: unknown[];
+    service?: unknown[];
+    resource?: unknown[];
+    record?: unknown[];
   };
 
   type Props = {
-    catalog: Catalog;
+    catalog: CatalogLike;
     /** Optional pass-through class for the outer nav. */
     class?: string;
   };
 
-  let { catalog, class: className = "" }: Props = $props();
+  let { catalog, class: className }: Props = $props();
 
-  type Item = { id: string; label: string; icon?: typeof Database };
+  type Item = { id: string; label: string; icon?: Component };
 
   const sections: Item[] = [
     { id: "overview", label: "Overview" },
@@ -31,7 +40,7 @@
 
   const memberGroups = $derived<Item[]>(
     [
-      { id: "datasets", label: "Datasets", icon: Database, count: catalog?.dataset?.length ?? 0 },
+      { id: "datasets", label: "Datasets", icon: Table, count: catalog?.dataset?.length ?? 0 },
       { id: "services", label: "Services", icon: Server, count: catalog?.service?.length ?? 0 },
       { id: "sub-catalogs", label: "Sub-catalogs", icon: Folder, count: catalog?.catalog?.length ?? 0 },
       { id: "records", label: "Catalog records", icon: Layers, count: catalog?.record?.length ?? 0 },
@@ -50,18 +59,17 @@
     active = id;
   }
 
-  function handleClick(event: MouseEvent, id: string) {
+  function handleNavigate(event: MouseEvent, id: string) {
     const target = document.getElementById(id);
-    if (target) {
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      // Move focus for screen-reader / keyboard users.
-      target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
-      activate(id);
-      // Update the URL hash without triggering a jump.
-      history.replaceState(null, "", `#${id}`);
-    }
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Move focus for screen-reader / keyboard users.
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    activate(id);
+    // Update the URL hash without triggering a jump.
+    history.replaceState(null, "", `#${id}`);
   }
 
   function handleKeydown(event: KeyboardEvent) {
@@ -103,54 +111,50 @@
   });
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <nav
   aria-label="On this page"
-  class={`text-sm ${className}`}
+  onkeydown={handleKeydown}
+  class={cn("max-h-[calc(100vh-6rem)] overflow-y-auto text-sm", className)}
 >
-  <ScrollArea class="max-h-[calc(100vh-6rem)]">
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <div role="presentation" onkeydown={handleKeydown}>
-    <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-      On this page
-    </p>
-    <ul class="space-y-0.5">
+  <SidebarGroup label="On this page">
+    <SidebarMenu>
       {#each sections as section (section.id)}
-        <li>
-          <a
-            id={`toc-link-${section.id}`}
+        <SidebarMenuItem>
+          <SidebarMenuButton
             href={`#${section.id}`}
-            onclick={(e) => handleClick(e, section.id)}
-            aria-current={active === section.id ? "true" : undefined}
-            class={`block min-h-11 rounded-md px-3 py-2 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${active === section.id ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}`}
+            isActive={active === section.id}
+            onclick={(event) => handleNavigate(event, section.id)}
           >
-            {section.label}
-          </a>
-        </li>
+            {#snippet children()}
+              <span id={`toc-link-${section.id}`}>{section.label}</span>
+            {/snippet}
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       {/each}
-    </ul>
+    </SidebarMenu>
+  </SidebarGroup>
 
-    {#if memberGroups.length > 0}
-      <p class="mt-4 px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        Members
-      </p>
-      <ul class="space-y-0.5">
+  {#if memberGroups.length > 0}
+    <SidebarSeparator />
+    <SidebarGroup label="Members">
+      <SidebarMenu>
         {#each memberGroups as group (group.id)}
           {@const Icon = group.icon}
-          <li>
-            <a
-              id={`toc-link-${group.id}`}
+          <SidebarMenuItem>
+            <SidebarMenuButton
               href={`#${group.id}`}
-              onclick={(e) => handleClick(e, group.id)}
-              aria-current={active === group.id ? "true" : undefined}
-              class={`flex min-h-11 items-center gap-2 rounded-md px-3 py-2 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${active === group.id ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}`}
+              isActive={active === group.id}
+              onclick={(event) => handleNavigate(event, group.id)}
             >
-              {#if Icon}<Icon class="h-4 w-4 shrink-0" aria-hidden="true" />{/if}
-              <span>{group.label}</span>
-            </a>
-          </li>
+              {#snippet children()}
+                {#if Icon}<Icon aria-hidden="true" />{/if}
+                <span id={`toc-link-${group.id}`}>{group.label}</span>
+              {/snippet}
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         {/each}
-      </ul>
-    {/if}
-    </div>
-  </ScrollArea>
+      </SidebarMenu>
+    </SidebarGroup>
+  {/if}
 </nav>

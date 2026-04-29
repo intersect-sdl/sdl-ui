@@ -4,23 +4,39 @@
 
 export interface ListProps {
   /**
-   * Optional header text for the list
+   * Section heading shown above the list (e.g. "Datasets").
+   * Renders inside an h3.
    */
-  header?: string;
-  
+  title?: string;
+
   /**
-   * List items to display
+   * Optional vocabulary/RDF term shown as a Badge in the list header
+   * (e.g. "dcat:dataset").
    */
-  items?: unknown[];
-  
+  vocabTerm?: string;
+
   /**
-   * Whether to display the list horizontally
-   * @default false
+   * Layout for the list items.
+   * - "grid": responsive 2-column grid (default)
+   * - "stack": single-column stack
+   * - "inline": horizontal wrap
    */
-  inline?: boolean;
-  
+  layout?: "grid" | "stack" | "inline";
+
   /**
-   * Additional CSS classes
+   * Empty-state text shown when no items are rendered.
+   * @default "Nothing to show."
+   */
+  empty?: string;
+
+  /**
+   * Optional explicit id for the heading; defaults to an auto-generated id
+   * used for aria-labelledby.
+   */
+  headingId?: string;
+
+  /**
+   * Additional CSS classes applied to the outer section.
    */
   class?: string;
 }

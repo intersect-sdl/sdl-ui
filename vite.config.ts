@@ -28,8 +28,7 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [
-        "svelte",
-        "svelte/internal",
+        /^svelte(\/.*)?$/,
         "@sveltejs/kit",
         "$app/environment",
         "$app/state",

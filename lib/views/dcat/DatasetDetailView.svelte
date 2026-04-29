@@ -3,8 +3,7 @@
   import { Dataset } from "@sdl/rdf/vocab/dcat";
 
   import * as Card from "$lib/components/ui/card";
-
-  import DistributionListView from "./DistributionListView.svelte";
+  import { List, ListItem } from "$lib/components/ui/list";
 
   import {
     PropertyDisplay,
@@ -44,7 +43,29 @@
         <h2 class="text-xl font-semibold">Distributions</h2>
       </Card.Header>
       <Card.Content>
-        <DistributionListView distributions={dataset.distribution} />
+        <List vocabTerm="dcat:distribution" layout="stack" empty="No distributions.">
+          {#each dataset.distribution as item (item.uri ?? item.identifier ?? item.title)}
+            <ListItem
+              href={item.getLink()}
+              typeof="dcat:Distribution"
+              about={item.uri}
+            >
+              <div class="space-y-1">
+                <span property="dct:title" class="block font-medium">
+                  {item.title ?? item.identifier ?? item.uri ?? "Untitled distribution"}
+                </span>
+                {#if item.description}
+                  <p class="text-muted-foreground text-sm">{item.description}</p>
+                {/if}
+                <div class="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {#if item.format}<span>Format: {item.format}</span>{/if}
+                  {#if item.mediaType}<span>Media type: {item.mediaType}</span>{/if}
+                  {#if item.byteSize}<span>Size: {item.byteSize}</span>{/if}
+                </div>
+              </div>
+            </ListItem>
+          {/each}
+        </List>
       </Card.Content>
     </Card.Root>
   {/if}
