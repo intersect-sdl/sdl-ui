@@ -1,5 +1,7 @@
 // @index
 export { default as PropertyDisplay } from "./PropertyDisplay.svelte";
+export { default as PropertyField } from "./PropertyField.svelte";
+export { default as PropertyForm } from "./PropertyForm.svelte";
 export { default as PropertyList } from "./PropertyList.svelte";
 export { default as RareProperties } from "./RareProperties.svelte";
 export { default as Rdfa } from "./Rdfa.svelte";

@@ -17,12 +17,19 @@ export interface PredicateMeta {
   predicate: string;
   /** Fully-resolved IRI. */
   iri: string;
-  /** Render strategy for `<PropertyDisplay>`. */
-  as: "text" | "link" | "date" | "uri" | "lang";
+  /**
+   * Render strategy for `<PropertyDisplay>` and widget choice for
+   * `<PropertyField>`. Display-only forms (`html`) are tolerated by
+   * `<PropertyDisplay>`; `<PropertyField>` falls back to `text` for
+   * any value it does not handle natively.
+   */
+  as: "text" | "link" | "date" | "uri" | "lang" | "boolean" | "number" | "enum" | "resource" | "html";
   /** Whether the slot can carry multiple values. */
   multivalued: boolean;
   /** Optional one-line description (used in tooltips). */
   description?: string;
+  /** Optional enumeration of allowed values when `as = "enum"`. */
+  enum?: { value: string; label?: string }[];
 }
 
 const DCAT = "http://www.w3.org/ns/dcat#";
