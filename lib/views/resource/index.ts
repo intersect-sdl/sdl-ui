@@ -12,6 +12,8 @@ export { default as ResourceDetail } from "./ResourceDetail.svelte";
 export { default as ResourceForm } from "./ResourceForm.svelte";
 export { default as ResourceHeader } from "./ResourceHeader.svelte";
 export { default as ResourceList } from "./ResourceList.svelte";
+export { default as ResourcePicker } from "./ResourcePicker.svelte";
+export type { ResourceOption, ResourceQuery } from "./ResourcePicker.svelte";
 
 export type { RdfMode, RdfModeStore } from "./rdfMode";
 export { getRdfMode, nextMode, setRdfMode } from "./rdfMode";

@@ -13,6 +13,10 @@
 
   import { getPredicate, type PredicateMeta } from "$lib/views/predicates";
   import { getRdfMode } from "./rdfMode";
+  import ResourcePicker, {
+    type ResourceOption,
+    type ResourceQuery,
+  } from "./ResourcePicker.svelte";
 
   /**
    * Edit-mode counterpart to `PropertyDisplay`. Renders a single
@@ -37,8 +41,9 @@
    * | `enum`                | `Select` over `meta.enum`                 |
    *
    * Multivalued fields render one widget per value plus an `+ Add`
-   * button. `resource` (typed picker) is deferred to a follow-up
-   * `ResourcePicker` primitive.
+   * button. For `as: "resource"`, the field renders a typed
+   * `ResourcePicker` (Combobox) and requires a `resourceQuery`
+   * prop; without one, it falls back to a plain `Input type="url"`.
    */
 
   type As = NonNullable<PredicateMeta["as"]>;
@@ -71,6 +76,11 @@
      * `multivalued`. `boolean` is also accepted for `as="boolean"`.
      */
     value?: string | string[] | boolean;
+    /** Async lookup for `as: "resource"`. */
+    resourceQuery?: ResourceQuery;
+    /** Cached label for the current resource value (avoids a
+     *  round-trip just to render the trigger after a reload). */
+    resourceSelected?: ResourceOption;
     /** Pass-through class for the root wrapper. */
     class?: string;
   };
@@ -88,6 +98,8 @@
     error,
     id,
     value = $bindable(),
+    resourceQuery,
+    resourceSelected = $bindable(),
     class: className = "",
   }: Props = $props();
 
@@ -237,6 +249,18 @@
         {/each}
       </Select.Content>
     </Select.Root>
+  {:else if resolvedAs === "resource" && resourceQuery}
+    <ResourcePicker
+      id={fieldId}
+      ariaLabel={resolvedLabel}
+      value={typeof value === "string" ? value : undefined}
+      bind:selected={resourceSelected}
+      query={resourceQuery}
+      {disabled}
+      onChange={(opt) => {
+        value = opt?.iri ?? "";
+      }}
+    />
   {:else}
     <ul role="list" class="flex flex-col gap-2">
       {#each rows as row, i (i)}
