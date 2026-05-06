@@ -1,7 +1,7 @@
 <script lang="ts">
   import "$lib/components.css";
   import { onMount } from "svelte";
-  import Menu from "../Menu/Menu.svelte";
+  import * as NavigationMenu from "$lib/components/ui/navigation-menu/index.js";
   import Logo from "$lib/assets/logo-light.svg";
 
   // import { authStore } from '$lib/Auth/Auth.store';
@@ -23,5 +23,14 @@
   <div class="bg-header w-full pl-4 pt-[20px]">
     <div class="w-full"><a href="/"><img src={Logo} alt="Oak Ridge National Laboratory" width="150px" height="38px" /></a></div>
   </div>
-  <!-- <Menu /> -->
+  <NavigationMenu.Root>
+  <NavigationMenu.List>
+    <NavigationMenu.Item>
+      <NavigationMenu.Trigger>Item One</NavigationMenu.Trigger>
+      <NavigationMenu.Content>
+        <NavigationMenu.Link>Link</NavigationMenu.Link>
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+  </NavigationMenu.List>
+</NavigationMenu.Root>
 </header>

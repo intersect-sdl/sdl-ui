@@ -5,51 +5,35 @@
   import * as Card from "$lib/components/ui/card";
   import { List, ListItem } from "$lib/components/ui/list";
 
-  import {
-    PropertyDisplay,
-    PropertyList,
-    RareProperties,
-  } from "$lib/views/resource";
+  import { PropertyDisplay, PropertyList, RareProperties } from "$lib/views/resource";
 
   let { dataset }: { dataset: Dataset } = $props();
 </script>
 
-<article typeof="dcat:Dataset" about={dataset.uri} class="space-y-6">
-  <Card.Root id="overview" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-    <Card.Header>
-      <h2 id="dataset-overview-heading" class="text-xl font-semibold">Overview</h2>
-    </Card.Header>
-    <Card.Content>
-      <PropertyList aria-labelledby="dataset-overview-heading">
-        <PropertyDisplay key="description" value={dataset.description} />
-        <PropertyDisplay key="keyword" value={dataset.keyword} />
-        <PropertyDisplay key="publisher" value={dataset.publisher} />
-        <PropertyDisplay key="contactPoint" value={dataset.contactPoint} />
-        <PropertyDisplay key="creator" value={dataset.creator} />
-        <PropertyDisplay key="landingPage" value={dataset.landingPage} />
-        <PropertyDisplay key="identifier" value={dataset.identifier} />
-        <PropertyDisplay key="theme" value={dataset.theme} />
-        <PropertyDisplay key="dcttype" value={dataset.dcttype} />
-        <PropertyDisplay key="language" value={dataset.language} />
-        <PropertyDisplay key="issued" value={dataset.issued} />
-        <PropertyDisplay key="modified" value={dataset.modified} />
-      </PropertyList>
-    </Card.Content>
-  </Card.Root>
+<div typeof="dcat:Dataset" about={dataset.uri} class="space-y-6 grid grid-cols-4 gap-2">
+  <div class="space-y-6 col-span-3">
+    {#if dataset.description}
+      <p property="dct:description" class="text-lg text-muted-foreground">{dataset.description}</p>
+    {/if}
+    <PropertyList aria-labelledby="dataset-overview-heading">
+      <PropertyDisplay key="keyword" value={dataset.keyword} />
+      <PropertyDisplay key="publisher" value={dataset.publisher} />
+      <PropertyDisplay key="contactPoint" value={dataset.contactPoint} />
+      <PropertyDisplay key="creator" value={dataset.creator} />
+      <PropertyDisplay key="landingPage" value={dataset.landingPage} />
+      <PropertyDisplay key="identifier" value={dataset.identifier} />
+      <PropertyDisplay key="theme" value={dataset.theme} />
+      <PropertyDisplay key="dcttype" value={dataset.dcttype} />
+      <PropertyDisplay key="language" value={dataset.language} />
+      <PropertyDisplay key="issued" value={dataset.issued} />
+      <PropertyDisplay key="modified" value={dataset.modified} />
+    </PropertyList>
 
+  <h2 class="text-xl font-semibold">Distributions</h2>
   {#if dataset.distribution?.length}
-    <Card.Root id="distributions" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-      <Card.Header>
-        <h2 class="text-xl font-semibold">Distributions</h2>
-      </Card.Header>
-      <Card.Content>
         <List vocabTerm="dcat:distribution" layout="list" empty="No distributions.">
           {#each dataset.distribution as item (item.uri ?? item.identifier ?? item.title)}
-            <ListItem
-              href={item.getLink()}
-              typeof="dcat:Distribution"
-              about={item.uri}
-            >
+            <ListItem href={item.getLink()} typeof="dcat:Distribution" about={item.uri}>
               <div class="space-y-1">
                 <span property="dct:title" class="block font-medium">
                   {item.title ?? item.identifier ?? item.uri ?? "Untitled distribution"}
@@ -66,15 +50,10 @@
             </ListItem>
           {/each}
         </List>
-      </Card.Content>
-    </Card.Root>
   {/if}
-
-  <Card.Root id="coverage" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-    <Card.Header>
-      <h2 id="dataset-coverage-heading" class="text-xl font-semibold">Coverage</h2>
-    </Card.Header>
-    <Card.Content>
+  </div>
+  <div class="space-y-6">
+      <h2 id="dataset-coverage" class="text-xl font-semibold">Coverage</h2>
       <PropertyList aria-labelledby="dataset-coverage-heading">
         <PropertyDisplay key="spatial" value={dataset.spatial} />
         <PropertyDisplay key="spatialResolutionInMeters" value={dataset.spatialResolutionInMeters} />
@@ -82,14 +61,8 @@
         <PropertyDisplay key="temporalResolution" value={dataset.temporalResolution} />
         <PropertyDisplay key="accrualPeriodicity" value={dataset.accrualPeriodicity} />
       </PropertyList>
-    </Card.Content>
-  </Card.Root>
 
-  <Card.Root id="rights" tabindex="-1" class="scroll-mt-24 focus:outline-none">
-    <Card.Header>
-      <h2 id="dataset-rights-heading" class="text-xl font-semibold">Rights &amp; provenance</h2>
-    </Card.Header>
-    <Card.Content class="space-y-4">
+      <h2 id="dataset-rights" class="text-xl font-semibold">Rights &amp; provenance</h2>
       <PropertyList aria-labelledby="dataset-rights-heading">
         <PropertyDisplay key="accessRights" value={dataset.accessRights} />
         <PropertyDisplay key="license" value={dataset.license} />
@@ -106,6 +79,5 @@
         <PropertyDisplay key="hasVersion" value={dataset.hasVersion} hideEmpty />
         <PropertyDisplay key="isVersionOf" value={dataset.isVersionOf} hideEmpty />
       </RareProperties>
-    </Card.Content>
-  </Card.Root>
-</article>
+  </div>
+</div>

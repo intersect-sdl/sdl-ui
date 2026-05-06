@@ -17,6 +17,14 @@
   let { mode = "hover", seeded = false, error }: Props = $props();
 
   let title = $state(seeded ? "Example Dataset" : "");
+  let titleAlt = $state<{ value: string; lang?: string }[]>(
+    seeded
+      ? [
+          { value: "Example Dataset", lang: "en" },
+          { value: "Jeu de données d'exemple", lang: "fr" },
+        ]
+      : [],
+  );
   let description = $state(
     seeded ? "An example DCAT dataset used for Storybook demos." : "",
   );
@@ -31,7 +39,7 @@
     titleError = title.trim() === "" ? "Title is required." : undefined;
     if (titleError) return;
     submittedPayload = JSON.stringify(
-      { title, description, landingPage, issued, keywords, isPublic },
+      { title, titleAlt, description, landingPage, issued, keywords, isPublic },
       null,
       2,
     );
@@ -58,6 +66,13 @@
           required
           bind:value={title}
           error={titleError}
+        />
+        <PropertyField
+          key="title"
+          label="Title (translations)"
+          as="lang"
+          multivalued
+          bind:value={titleAlt}
         />
         <PropertyField
           key="description"

@@ -1,6 +1,7 @@
 <script lang="ts">
   import PropertyField from "$lib/views/resource/PropertyField.svelte";
   import RdfModeProvider from "$lib/views/resource/RdfModeProvider.svelte";
+  import type { LangValue } from "$lib/views/resource/langValue";
   import type { RdfMode } from "$lib/views/resource/rdfMode";
 
   type Props = {
@@ -24,7 +25,7 @@
     disabled?: boolean;
     error?: string;
     id?: string;
-    value?: string | string[] | boolean;
+    value?: string | string[] | boolean | LangValue | LangValue[];
   };
 
   let {

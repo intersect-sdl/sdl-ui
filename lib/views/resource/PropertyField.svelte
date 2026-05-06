@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { Plus, X } from "lucide-svelte";
+  import { Plus } from "lucide-svelte";
 
   import { Badge } from "$lib/components/ui/badge";
   import { Button } from "$lib/components/ui/button";
-  import { Checkbox } from "$lib/components/ui/checkbox";
   import { Input } from "$lib/components/ui/input";
   import { Label } from "$lib/components/ui/label";
   import { Switch } from "$lib/components/ui/switch";
@@ -12,6 +11,8 @@
   import * as Tooltip from "$lib/components/ui/tooltip";
 
   import { getPredicate, type PredicateMeta } from "$lib/views/predicates";
+  import MultivaluedRow from "./MultivaluedRow.svelte";
+  import { COMMON_LANGUAGES, toLangValues, type LangValue } from "./langValue";
   import { getRdfMode } from "./rdfMode";
   import ResourcePicker, {
     type ResourceOption,
@@ -74,8 +75,10 @@
     /**
      * Bound value. `string` for single-valued, `string[]` for
      * `multivalued`. `boolean` is also accepted for `as="boolean"`.
+     * For `as: "lang"`, accepts `LangValue` / `LangValue[]` to carry
+     * the BCP-47 language tag alongside the literal.
      */
-    value?: string | string[] | boolean;
+    value?: string | string[] | boolean | LangValue | LangValue[];
     /** Async lookup for `as: "resource"`. */
     resourceQuery?: ResourceQuery;
     /** Cached label for the current resource value (avoids a
@@ -156,6 +159,52 @@
   function removeIndex(i: number) {
     const arr = asArray().slice();
     arr.splice(i, 1);
+    value = arr;
+  }
+
+  function moveIndex(from: number, to: number) {
+    const arr = asArray().slice();
+    if (to < 0 || to >= arr.length) return;
+    const [item] = arr.splice(from, 1);
+    arr.splice(to, 0, item);
+    value = arr;
+  }
+
+  /* ---------- lang-value helpers ----------------------------------- */
+
+  const langRows = $derived<LangValue[]>(toLangValues(value));
+
+  function setLangValue(i: number, next: string) {
+    const arr = langRows.slice();
+    arr[i] = { ...(arr[i] ?? {}), value: next };
+    if (arr.length === 0) arr.push({ value: next });
+    value = resolvedMultivalued ? arr : (arr[0] as LangValue);
+  }
+
+  function setLangTag(i: number, tag: string) {
+    const arr = langRows.slice();
+    const lang = tag === "" ? undefined : tag;
+    arr[i] = { ...(arr[i] ?? { value: "" }), lang };
+    value = resolvedMultivalued ? arr : (arr[0] as LangValue);
+  }
+
+  function appendLangRow() {
+    const arr = langRows.slice();
+    arr.push({ value: "" });
+    value = arr;
+  }
+
+  function removeLangRow(i: number) {
+    const arr = langRows.slice();
+    arr.splice(i, 1);
+    value = arr;
+  }
+
+  function moveLangRow(from: number, to: number) {
+    const arr = langRows.slice();
+    if (to < 0 || to >= arr.length) return;
+    const [item] = arr.splice(from, 1);
+    arr.splice(to, 0, item);
     value = arr;
   }
 
@@ -261,10 +310,92 @@
         value = opt?.iri ?? "";
       }}
     />
+  {:else if resolvedAs === "lang"}
+    <ul role="list" class="flex flex-col gap-2">
+      {#each langRows as row, i (i)}
+        <MultivaluedRow
+          index={i}
+          count={langRows.length}
+          label={`${resolvedLabel} ${i + 1}`}
+          {disabled}
+          hideControls={!resolvedMultivalued}
+          onRemove={resolvedMultivalued ? removeLangRow : undefined}
+          onMoveUp={resolvedMultivalued ? (idx) => moveLangRow(idx, idx - 1) : undefined}
+          onMoveDown={resolvedMultivalued ? (idx) => moveLangRow(idx, idx + 1) : undefined}
+        >
+          <div class="flex w-full items-center gap-2">
+            {#if multiline}
+              <Textarea
+                id={i === 0 ? fieldId : `${fieldId}-${i}`}
+                value={row.value}
+                oninput={(e) => setLangValue(i, (e.currentTarget as HTMLTextAreaElement).value)}
+                {disabled}
+                {required}
+                aria-describedby={error ? errorId : undefined}
+                aria-invalid={error ? "true" : undefined}
+                class="flex-1"
+              />
+            {:else}
+              <Input
+                id={i === 0 ? fieldId : `${fieldId}-${i}`}
+                type="text"
+                value={row.value}
+                oninput={(e) => setLangValue(i, (e.currentTarget as HTMLInputElement).value)}
+                {disabled}
+                {required}
+                aria-describedby={error ? errorId : undefined}
+                aria-invalid={error ? "true" : undefined}
+                class="flex-1"
+              />
+            {/if}
+            <Select.Root
+              type="single"
+              value={row.lang ?? ""}
+              onValueChange={(v) => setLangTag(i, v ?? "")}
+              {disabled}
+            >
+              <Select.Trigger
+                aria-label={`Language for ${resolvedLabel} ${i + 1}`}
+                class="w-28 shrink-0"
+              >
+                {row.lang || "—"}
+              </Select.Trigger>
+              <Select.Content>
+                {#each COMMON_LANGUAGES as lang (lang.code)}
+                  <Select.Item value={lang.code}>{lang.label}</Select.Item>
+                {/each}
+              </Select.Content>
+            </Select.Root>
+          </div>
+        </MultivaluedRow>
+      {/each}
+    </ul>
+    {#if resolvedMultivalued}
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        class="self-start"
+        onclick={appendLangRow}
+        {disabled}
+      >
+        <Plus class="mr-1 size-4" />
+        Add {resolvedLabel.toLowerCase()}
+      </Button>
+    {/if}
   {:else}
     <ul role="list" class="flex flex-col gap-2">
       {#each rows as row, i (i)}
-        <li class="flex items-center gap-2">
+        <MultivaluedRow
+          index={i}
+          count={rows.length}
+          label={`${resolvedLabel} ${i + 1}`}
+          {disabled}
+          hideControls={!resolvedMultivalued}
+          onRemove={resolvedMultivalued ? removeIndex : undefined}
+          onMoveUp={resolvedMultivalued ? (idx) => moveIndex(idx, idx - 1) : undefined}
+          onMoveDown={resolvedMultivalued ? (idx) => moveIndex(idx, idx + 1) : undefined}
+        >
           {#if resolvedAs === "text" && multiline}
             <Textarea
               id={i === 0 ? fieldId : `${fieldId}-${i}`}
@@ -274,7 +405,7 @@
               {required}
               aria-describedby={error ? errorId : undefined}
               aria-invalid={error ? "true" : undefined}
-              class="flex-1"
+              class="w-full"
             />
           {:else}
             <Input
@@ -286,22 +417,10 @@
               {required}
               aria-describedby={error ? errorId : undefined}
               aria-invalid={error ? "true" : undefined}
-              class="flex-1"
+              class="w-full"
             />
           {/if}
-          {#if resolvedMultivalued}
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onclick={() => removeIndex(i)}
-              aria-label={`Remove ${resolvedLabel} ${i + 1}`}
-              {disabled}
-            >
-              <X class="size-4" />
-            </Button>
-          {/if}
-        </li>
+        </MultivaluedRow>
       {/each}
     </ul>
     {#if resolvedMultivalued}

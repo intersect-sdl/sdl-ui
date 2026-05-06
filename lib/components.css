@@ -1234,7 +1234,7 @@
   --radius: 0.5rem;
 
   /* Sidebar */
-  --sidebar-background: #f8f9fa;
+  --sidebar-background: var(--light-gray); /* #f8f9fa; */
   --sidebar-foreground: #161f24;
   --sidebar-primary: #04682a;
   --sidebar-primary-foreground: #ffffff;

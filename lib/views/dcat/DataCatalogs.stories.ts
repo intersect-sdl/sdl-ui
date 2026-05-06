@@ -7,7 +7,7 @@ import DataCatalogs from './DataCatalogs.svelte';
 import aclRDF from './repositories.ttl?raw';
 
 const meta = {
-	title: 'SDL/DCAT/Catalog View',
+	title: 'Views/Catalog',
 	component: DataCatalogs,
 	parameters: {
 		layout: 'fullscreen',

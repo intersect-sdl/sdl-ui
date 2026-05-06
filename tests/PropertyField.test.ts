@@ -120,4 +120,59 @@ describe("PropertyField", () => {
     // input. Asserting the input's value confirms the round-trip.
     expect(input.value).toBe("Updated");
   });
+
+  it("renders a language Select alongside the text input for as='lang'", () => {
+    const { getByLabelText } = render(PropertyFieldHarness, {
+      props: {
+        label: "Title",
+        as: "lang",
+        id: "f-lang",
+        value: { value: "Hello", lang: "en" },
+      },
+    });
+    const input = getByLabelText(/^title$/i) as HTMLInputElement;
+    expect(input.value).toBe("Hello");
+    const langSelect = getByLabelText(/language for title/i);
+    expect(langSelect).toHaveAttribute("aria-label", "Language for Title 1");
+  });
+
+  it("renders one row per LangValue when multivalued and as='lang'", () => {
+    const { container } = render(PropertyFieldHarness, {
+      props: {
+        label: "Title",
+        as: "lang",
+        multivalued: true,
+        id: "f-lang-m",
+        value: [
+          { value: "Hello", lang: "en" },
+          { value: "Bonjour", lang: "fr" },
+        ],
+      },
+    });
+    const ul = container.querySelector("ul[role='list']");
+    expect(ul?.children.length).toBe(2);
+  });
+
+  it("multivalued rows expose move-up / move-down / remove buttons", () => {
+    const { getAllByLabelText } = render(PropertyFieldHarness, {
+      props: {
+        label: "Keyword",
+        as: "text",
+        multivalued: true,
+        id: "f-mv",
+        value: ["a", "b", "c"],
+      },
+    });
+    const ups = getAllByLabelText(/move keyword \d+ up/i);
+    const downs = getAllByLabelText(/move keyword \d+ down/i);
+    const removes = getAllByLabelText(/remove keyword \d+/i);
+    expect(ups.length).toBe(3);
+    expect(downs.length).toBe(3);
+    expect(removes.length).toBe(3);
+    // Boundary disabled state: first row's up and last row's down.
+    expect(ups[0]).toBeDisabled();
+    expect(downs[2]).toBeDisabled();
+    expect(ups[1]).not.toBeDisabled();
+    expect(downs[1]).not.toBeDisabled();
+  });
 });

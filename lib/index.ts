@@ -21,7 +21,6 @@ export { Button, buttonVariants, type ButtonProps, type ButtonSize, type ButtonV
 export { Header } from './components/ui/header/index.js';
 export { Label } from './components/ui/label/index.js';
 export { List, ListItem } from './components/ui/list/index.js';
-export { Menu } from './components/ui/menu/index.js';
 export { FlexRender, renderComponent, renderSnippet, createSvelteTable } from './components/ui/data-table/index.js';
 
 // Compound UI components — import directly for sub-components:
