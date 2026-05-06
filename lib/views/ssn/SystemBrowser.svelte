@@ -1,33 +1,153 @@
 <script lang="ts">
+  /**
+   * `SystemBrowser` — two-pane SSN/SOSA browser.
+   *
+   * Replaces the legacy DCAT-shaped stub. The component takes an
+   * `IndexedFormula` graph plus a list of root system / platform URIs
+   * and renders:
+   *
+   * - **Left pane** — a `TreeView` showing the `ssn:hasSubSystem` /
+   *   `ssn:hasSubPlatform` / `sosa:hosts` hierarchy. Each node carries
+   *   its `rdf:type` so an icon snippet can switch on it.
+   * - **Right pane** — the appropriate detail view for the selected
+   *   node's `rdf:type` (`SystemDetailView`, `PlatformDetailView`,
+   *   `SensorDetailView`).
+   *
+   * Per the [sensors-and-systems UX spec §3](../../../../planning/designs/ux/sensors-and-systems.md#3-system-browser),
+   * a recent-observations strip and "+ Register" affordance are
+   * planned additions; this commit ships the tree + detail core.
+   */
   import "$lib/components.css";
-  import { Catalog } from "@sdl/rdf/vocab/dcat";
+  import type { IndexedFormula } from "rdflib";
+  import { Namespace, sym } from "rdflib";
+  import Network from "lucide-svelte/icons/network";
+  import Cpu from "lucide-svelte/icons/cpu";
+  import Server from "lucide-svelte/icons/server";
+  import Box from "lucide-svelte/icons/box";
 
-  import ResourceHeader from "$lib/views/resource/ResourceHeader.svelte";
-  import CatalogDetailView from "$lib/views/dcat/CatalogDetailView.svelte";
-  import CatalogSidebar from '$lib/views/dcat/CatalogSidebar.svelte';
-  
-  //let catalogPromise: Promise<Catalog> = fetchCatalog()
-  let { catalogPromise }: { catalogPromise: Promise<Catalog> } = $props();
+  import { TreeView, type TreeViewNode } from "$lib/components/ui/tree-view";
+  import { SOSAPlatform, SOSASensor, SSNSystem } from "@sdl/rdf/vocab/ssn";
+
+  import SystemDetailView from "./SystemDetailView.svelte";
+  import PlatformDetailView from "./PlatformDetailView.svelte";
+  import SensorDetailView from "./SensorDetailView.svelte";
+
+  const RDF = Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#");
+  const RDFS = Namespace("http://www.w3.org/2000/01/rdf-schema#");
+  const DCT = Namespace("http://purl.org/dc/terms/");
+  const SSN = Namespace("http://www.w3.org/ns/ssn/");
+  const SOSA = Namespace("http://www.w3.org/ns/sosa/");
+
+  type Props = {
+    /** RDF store containing the system / platform / sensor triples. */
+    graph: IndexedFormula;
+    /** Root URIs to seed the tree. */
+    roots: string[];
+  };
+
+  let { graph, roots }: Props = $props();
+
+  type Kind = "system" | "platform" | "sensor" | "other";
+
+  function kindOf(uri: string): Kind {
+    const types = graph
+      .each(sym(uri), RDF("type"), null)
+      .map((t) => t.value);
+    if (types.includes(SSN("System").value)) return "system";
+    if (types.includes(SOSA("Platform").value)) return "platform";
+    if (types.includes(SOSA("Sensor").value) || types.includes(SSN("Sensor").value))
+      return "sensor";
+    return "other";
+  }
+
+  function labelOf(uri: string): string {
+    const lit =
+      graph.any(sym(uri), RDFS("label"), null) ??
+      graph.any(sym(uri), DCT("title"), null);
+    if (lit) return lit.value;
+    // Fallback to the trailing fragment / last path segment.
+    const tail = uri.split(/[#/]/).filter(Boolean).pop();
+    return tail ?? uri;
+  }
+
+  function childrenOf(uri: string): string[] {
+    const subj = sym(uri);
+    const out = new Set<string>();
+    for (const pred of [SSN("hasSubSystem"), SSN("hasSubPlatform"), SOSA("hosts")]) {
+      for (const o of graph.each(subj, pred, null)) {
+        out.add(o.value);
+      }
+    }
+    return [...out];
+  }
+
+  function buildNode(uri: string, seen: Set<string>): TreeViewNode {
+    if (seen.has(uri)) {
+      return { id: uri, label: labelOf(uri), kind: kindOf(uri) };
+    }
+    const next = new Set(seen);
+    next.add(uri);
+    const children = childrenOf(uri).map((c) => buildNode(c, next));
+    return {
+      id: uri,
+      label: labelOf(uri),
+      kind: kindOf(uri),
+      children: children.length > 0 ? children : undefined,
+    };
+  }
+
+  const nodes = $derived(roots.map((r) => buildNode(r, new Set())));
+
+  let selectedId = $state<string | undefined>(roots[0]);
+  const selectedNode = $derived.by(() => {
+    if (!selectedId) return undefined;
+    return { id: selectedId, kind: kindOf(selectedId), label: labelOf(selectedId) };
+  });
+
+  function handleSelect(node: TreeViewNode) {
+    selectedId = node.id;
+  }
 </script>
 
-<div xmlns:dcat="http://www.w3.org/ns/dcat#" xmlns:dcterms="http://purl.org/dc/terms/">
-  {#await catalogPromise}
-    <div class="text-center size-14">Loading</div>
-  {:then catalog: Catalog}
-    <article typeof="dcat:Catalog" about={catalog.uri} class="p-4">
-      <ResourceHeader resource={catalog} />
-      <CatalogSidebar catalog={catalog} />
-      <div class="px-4 md:ml-64">
-        <div class="rounded-lg border-2 border-dashed border-gray-200 p-4 dark:border-gray-700">
-            <CatalogDetailView {catalog} />
-        </div>
-      </div>
-    </article>
-  {:catch error}
-    <!-- promise was rejected -->
-    <p>Something went wrong: {error.message}</p>
-  {/await}
-</div>
+<div class="grid grid-cols-1 gap-4 md:grid-cols-[18rem_1fr]">
+  <aside class="rounded-md border bg-card p-2">
+    <TreeView
+      nodes={nodes}
+      selectedId={selectedId}
+      onSelect={handleSelect}
+      aria-label="System tree"
+    >
+      {#snippet icon(node)}
+        {#if node.kind === "system"}
+          <Network class="h-4 w-4" aria-label="System" />
+        {:else if node.kind === "platform"}
+          <Server class="h-4 w-4" aria-label="Platform" />
+        {:else if node.kind === "sensor"}
+          <Cpu class="h-4 w-4" aria-label="Sensor" />
+        {:else}
+          <Box class="h-4 w-4" aria-label="Resource" />
+        {/if}
+      {/snippet}
+    </TreeView>
+  </aside>
 
-<style>
-</style>
+  <section class="min-w-0" aria-label="Selected resource detail">
+    {#if selectedNode}
+      {#if selectedNode.kind === "system"}
+        <SystemDetailView system={new SSNSystem(selectedNode.id, graph)} />
+      {:else if selectedNode.kind === "platform"}
+        <PlatformDetailView platform={new SOSAPlatform(selectedNode.id, graph)} />
+      {:else if selectedNode.kind === "sensor"}
+        <SensorDetailView sensor={new SOSASensor(selectedNode.id, graph)} />
+      {:else}
+        <p class="rounded-md border border-dashed p-6 text-sm text-muted-foreground">
+          No detail view registered for this resource type yet.
+        </p>
+      {/if}
+    {:else}
+      <p class="rounded-md border border-dashed p-6 text-sm text-muted-foreground">
+        Select a node from the tree to see details.
+      </p>
+    {/if}
+  </section>
+</div>

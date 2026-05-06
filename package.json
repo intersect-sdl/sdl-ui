@@ -125,7 +125,7 @@
     "lucide-svelte": "^1.0.1"
   },
   "optionalDependencies": {
-    "@sdl/rdf": "^0.1.0",
+    "@sdl/rdf": "^0.1.2",
     "keycloak-js": "^25.0.6",
     "prosemirror-commands": "^1.7.1",
     "prosemirror-keymap": "^1.2.3",
