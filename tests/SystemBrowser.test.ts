@@ -16,11 +16,16 @@ const TTL = `
 
 <WeatherStation> a ssn:System ;
   rdfs:label "Weather Station"@en ;
-  ssn:hasSubSystem <Sensor1> .
+  ssn:hasSubSystem <Sensor1> ;
+  ssn:hasDeployment <Deployment1> .
 
 <Sensor1> a sosa:Sensor ;
   dct:title "Temperature Sensor"@en ;
   sosa:observes <props/Temp> .
+
+<Deployment1> a ssn:Deployment ;
+  rdfs:label "Rooftop deployment"@en ;
+  ssn:deployedSystem <WeatherStation> .
 `;
 
 function loadGraph() {
@@ -68,5 +73,17 @@ describe("SystemBrowser", () => {
       props: { graph: graph(), roots: [] },
     });
     expect(getByText(/select a node from the tree/i)).toBeInTheDocument();
+  });
+
+  it("resolves a Deployment child node to DeploymentDetailView", async () => {
+    const { getByRole, getAllByRole } = render(SystemBrowser, {
+      props: { graph: loadGraph(), roots: [`${BASE}WeatherStation`] },
+    });
+    const depBtn = getByRole("button", { name: /rooftop deployment/i });
+    await fireEvent.click(depBtn);
+    const articles = getAllByRole("article");
+    expect(articles.some((a) => a.getAttribute("typeof") === "ssn:Deployment")).toBe(
+      true,
+    );
   });
 });

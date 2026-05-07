@@ -143,8 +143,8 @@ importers:
         version: 3.2.4(@types/node@22.19.17)(@vitest/browser@3.2.4)(jiti@2.6.1)(jsdom@29.0.2)(lightningcss@1.32.0)
     optionalDependencies:
       '@sdl/rdf':
-        specifier: ^0.1.2
-        version: 0.1.2
+        specifier: ^0.1.3
+        version: 0.1.3
       keycloak-js:
         specifier: ^25.0.6
         version: 25.0.6
@@ -793,8 +793,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sdl/rdf@0.1.2':
-    resolution: {integrity: sha1-W+Dlax84omoO3oz+qmo8eVcBb3U=, tarball: https://code.ornl.gov/api/v4/projects/21018/packages/npm/@sdl/rdf/-/@sdl/rdf-0.1.2.tgz}
+  '@sdl/rdf@0.1.3':
+    resolution: {integrity: sha1-XP0CZ2lwT/28OjbiJYRUpZkJuDM=, tarball: https://code.ornl.gov/api/v4/projects/21018/packages/npm/@sdl/rdf/-/@sdl/rdf-0.1.3.tgz}
     engines: {node: '>=20'}
 
   '@standard-schema/spec@1.1.0':
@@ -2945,7 +2945,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.60.1':
     optional: true
 
-  '@sdl/rdf@0.1.2':
+  '@sdl/rdf@0.1.3':
     dependencies:
       rdflib: 2.3.6
     transitivePeerDependencies:

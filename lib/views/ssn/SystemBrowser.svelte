@@ -24,13 +24,29 @@
   import Cpu from "lucide-svelte/icons/cpu";
   import Server from "lucide-svelte/icons/server";
   import Box from "lucide-svelte/icons/box";
+  import MapPin from "lucide-svelte/icons/map-pin";
+  import ListChecks from "lucide-svelte/icons/list-checks";
+  import Gauge from "lucide-svelte/icons/gauge";
+  import Rocket from "lucide-svelte/icons/rocket";
 
   import { TreeView, type TreeViewNode } from "$lib/components/ui/tree-view";
-  import { SOSAPlatform, SOSASensor, SSNSystem } from "@sdl/rdf/vocab/ssn";
+  import {
+    SOSAFeatureOfInterest,
+    SOSAObservableProperty,
+    SOSAPlatform,
+    SOSAProcedure,
+    SOSASensor,
+    SSNDeployment,
+    SSNSystem,
+  } from "@sdl/rdf/vocab/ssn";
 
   import SystemDetailView from "./SystemDetailView.svelte";
   import PlatformDetailView from "./PlatformDetailView.svelte";
   import SensorDetailView from "./SensorDetailView.svelte";
+  import FeatureOfInterestDetailView from "./FeatureOfInterestDetailView.svelte";
+  import ProcedureDetailView from "./ProcedureDetailView.svelte";
+  import ObservablePropertyDetailView from "./ObservablePropertyDetailView.svelte";
+  import DeploymentDetailView from "./DeploymentDetailView.svelte";
 
   const RDF = Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#");
   const RDFS = Namespace("http://www.w3.org/2000/01/rdf-schema#");
@@ -47,7 +63,15 @@
 
   let { graph, roots }: Props = $props();
 
-  type Kind = "system" | "platform" | "sensor" | "other";
+  type Kind =
+    | "system"
+    | "platform"
+    | "sensor"
+    | "feature"
+    | "procedure"
+    | "observableProperty"
+    | "deployment"
+    | "other";
 
   function kindOf(uri: string): Kind {
     const types = graph
@@ -57,6 +81,10 @@
     if (types.includes(SOSA("Platform").value)) return "platform";
     if (types.includes(SOSA("Sensor").value) || types.includes(SSN("Sensor").value))
       return "sensor";
+    if (types.includes(SOSA("FeatureOfInterest").value)) return "feature";
+    if (types.includes(SOSA("Procedure").value)) return "procedure";
+    if (types.includes(SOSA("ObservableProperty").value)) return "observableProperty";
+    if (types.includes(SSN("Deployment").value)) return "deployment";
     return "other";
   }
 
@@ -73,7 +101,12 @@
   function childrenOf(uri: string): string[] {
     const subj = sym(uri);
     const out = new Set<string>();
-    for (const pred of [SSN("hasSubSystem"), SSN("hasSubPlatform"), SOSA("hosts")]) {
+    for (const pred of [
+      SSN("hasSubSystem"),
+      SSN("hasSubPlatform"),
+      SOSA("hosts"),
+      SSN("hasDeployment"),
+    ]) {
       for (const o of graph.each(subj, pred, null)) {
         out.add(o.value);
       }
@@ -124,6 +157,14 @@
           <Server class="h-4 w-4" aria-label="Platform" />
         {:else if node.kind === "sensor"}
           <Cpu class="h-4 w-4" aria-label="Sensor" />
+        {:else if node.kind === "feature"}
+          <MapPin class="h-4 w-4" aria-label="Feature of interest" />
+        {:else if node.kind === "procedure"}
+          <ListChecks class="h-4 w-4" aria-label="Procedure" />
+        {:else if node.kind === "observableProperty"}
+          <Gauge class="h-4 w-4" aria-label="Observable property" />
+        {:else if node.kind === "deployment"}
+          <Rocket class="h-4 w-4" aria-label="Deployment" />
         {:else}
           <Box class="h-4 w-4" aria-label="Resource" />
         {/if}
@@ -139,6 +180,18 @@
         <PlatformDetailView platform={new SOSAPlatform(selectedNode.id, graph)} />
       {:else if selectedNode.kind === "sensor"}
         <SensorDetailView sensor={new SOSASensor(selectedNode.id, graph)} />
+      {:else if selectedNode.kind === "feature"}
+        <FeatureOfInterestDetailView
+          feature={new SOSAFeatureOfInterest(selectedNode.id, graph)}
+        />
+      {:else if selectedNode.kind === "procedure"}
+        <ProcedureDetailView procedure={new SOSAProcedure(selectedNode.id, graph)} />
+      {:else if selectedNode.kind === "observableProperty"}
+        <ObservablePropertyDetailView
+          property={new SOSAObservableProperty(selectedNode.id, graph)}
+        />
+      {:else if selectedNode.kind === "deployment"}
+        <DeploymentDetailView deployment={new SSNDeployment(selectedNode.id, graph)} />
       {:else}
         <p class="rounded-md border border-dashed p-6 text-sm text-muted-foreground">
           No detail view registered for this resource type yet.

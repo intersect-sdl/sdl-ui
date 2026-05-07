@@ -399,8 +399,8 @@ export const PREDICATES: Record<string, PredicateMeta> = {
   // SSN Property
   isPropertyOf: p(
     "Is property of",
-    "rdfs:isPropertyOf",
-    RDFS + "isPropertyOf",
+    "ssn:isPropertyOf",
+    SSN + "isPropertyOf",
     "link",
     true,
   ),
@@ -410,6 +410,30 @@ export const PREDICATES: Record<string, PredicateMeta> = {
     SOSA + "isObservedBy",
     "link",
     true,
+  ),
+  hasProperty: p(
+    "Properties",
+    "ssn:hasProperty",
+    SSN + "hasProperty",
+    "link",
+    true,
+    "Properties of this FeatureOfInterest.",
+  ),
+  hasSample: p(
+    "Samples",
+    "sosa:hasSample",
+    SOSA + "hasSample",
+    "link",
+    true,
+    "Samples taken from this FeatureOfInterest.",
+  ),
+  source: p(
+    "Source",
+    "dct:source",
+    DCT + "source",
+    "link",
+    true,
+    "A related resource from which the described resource is derived (e.g. code or protocol document).",
   ),
 
   // --- prov-o (additional) ----------------------------------------
