@@ -22,6 +22,7 @@ stages:
 variables:
   PNPM_VERSION: "10"
   PNPM_STORE_DIR: "${CI_PROJECT_DIR}/.pnpm-store"
+  SDL_NPM_REGISTRY_URL: "https://${CI_SERVER_HOST}/api/v4/groups/20683/-/packages/npm/"
 
 # Restore pnpm store between jobs to avoid re-downloading on every run.
 .pnpm-cache:
@@ -36,11 +37,12 @@ variables:
 .pnpm-install: &pnpm-install
   - npm install pnpm@${PNPM_VERSION} --no-fund --quiet
   - pnpm config set store-dir "${PNPM_STORE_DIR}"
-  # Scope @sdl packages to the GitLab registry so pnpm can resolve @sdl/rdf
-  # (and any other @sdl/* deps) in every job, not just publish.
+  # Scope @sdl packages to the GitLab group registry so pnpm can resolve
+  # @sdl/* deps published from sibling projects in the same group.
   - |
-    echo "@sdl:registry=https://${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/" >> .npmrc
-    echo "//${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}" >> .npmrc
+    echo "@sdl:registry=${SDL_NPM_REGISTRY_URL}" >> .npmrc
+    host_path=$(echo "${SDL_NPM_REGISTRY_URL}" | sed 's#^https\?://##')
+    echo "//${host_path}:_authToken=${CI_JOB_TOKEN}" >> .npmrc
   - pnpm install --frozen-lockfile
 
 # ---------------------------------------------------------------------------
@@ -111,7 +113,7 @@ build:
 
 # ---------------------------------------------------------------------------
 # Publish
-# Publishes @sdl/ui to the GitLab project npm package registry.
+# Publishes @sdl/ui to the GitLab group npm package registry.
 #
 # The prepack lifecycle (svelte-kit sync -> svelte-package -> publint) is
 # triggered automatically by `pnpm publish` and produces proper .d.ts type
@@ -133,6 +135,6 @@ publish:
   before_script:
     - *pnpm-install
   script:
-    - pnpm publish --access public --no-git-checks
+    - pnpm publish --access public --no-git-checks --registry "${SDL_NPM_REGISTRY_URL}"
   rules:
     - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+/
