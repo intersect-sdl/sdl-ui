@@ -3,7 +3,7 @@
 #
 # Stages:
 #   typecheck  - svelte-check (informational, allow_failure)
-#   test       - Storybook component tests via Vitest + Playwright
+#   test       - unit tests via Vitest (Storybook/Playwright kept local)
 #   build      - Vite library build; dist/ exposed as a job artifact
 #   publish    - publish @sdl/ui to the GitLab npm package registry
 #                (triggered only on semver tags, e.g. v1.2.3)
@@ -22,7 +22,6 @@ stages:
 variables:
   PNPM_VERSION: "10"
   PNPM_STORE_DIR: "${CI_PROJECT_DIR}/.pnpm-store"
-  PLAYWRIGHT_BROWSERS_PATH: "${CI_PROJECT_DIR}/.cache/ms-playwright"
   SDL_NPM_REGISTRY_URL: "https://${CI_SERVER_HOST}/api/v4/groups/20683/-/packages/npm/"
 
 
@@ -34,7 +33,6 @@ variables:
         - pnpm-lock.yaml
     paths:
       - .pnpm-store
-      - .cache/ms-playwright
 
 # Reusable pnpm install step (YAML anchor).
 .pnpm-install: &pnpm-install
@@ -73,20 +71,17 @@ typecheck:
 
 # ---------------------------------------------------------------------------
 # Test
-# Runs Storybook stories as component tests via @storybook/addon-vitest.
-# The Microsoft Playwright image provides pre-installed Chromium binaries so
-# tests run fully headless without manual browser installation.
+# Runs only unit tests in CI. Storybook/Playwright tests are local-only for now.
 # ---------------------------------------------------------------------------
 
 test:
   extends: .pnpm-cache
-  image: mcr.microsoft.com/playwright:v1.57.0-jammy
+  image: node:22-slim
   stage: test
   before_script:
     - *pnpm-install
-    - pnpm exec playwright install --with-deps chromium
   script:
-    - pnpm exec vitest run --project=storybook
+    - pnpm exec vitest run --project=unit
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
