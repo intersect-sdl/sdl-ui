@@ -1,5 +1,8 @@
 node_modules
 
+# cache
+.cache
+
 # Output
 .output
 .vercel
