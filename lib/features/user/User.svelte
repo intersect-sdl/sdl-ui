@@ -10,17 +10,23 @@
       };
     }
 
-	let { data, idToken, accessToken, refreshToken }: { data: User, idToken: string, accessToken: string, refreshToken: string } = $props();
+	let {
+		data = { status: false, user: undefined },
+		idToken = '',
+		accessToken = '',
+		refreshToken = ''
+	}: { data?: User; idToken?: string; accessToken?: string; refreshToken?: string } = $props();
 	import { Button } from "$lib/components/ui/button/index.js";
 	import { jwtDecode } from 'jwt-decode';
 	import { onMount } from 'svelte';
 
 	function stringifyToken(token: string) {
+		if (!token) return '';
 		return JSON.stringify(jwtDecode(token), null, 2);
 	}
 
 	onMount(() => {
-		if (data && data.user) {
+		if (data && data.user && data.status) {
 			idToken = stringifyToken(data.user.idToken);
 			accessToken = stringifyToken(data.user.accessToken);
 			refreshToken = stringifyToken(data.user.refreshToken);

@@ -1,3 +1,7 @@
+---
+uuid: 94eafcee-b730-4a45-871f-3bf30ea0c769
+---
+
 # SDL UI Component Library
 
 A modular Svelte component library for the Scientific Data Layer project, designed with selective imports to minimize bundle size and avoid unnecessary dependencies.

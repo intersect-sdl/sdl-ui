@@ -9,12 +9,19 @@
   // import Login from '$lib/Auth/Login.svelte';
 
   onMount(() => {
-    let auth: Auth = new Auth({
+    // Storybook/tests run without the ACL auth runtime.
+    if (typeof globalThis === "undefined") return;
+    const maybeAuth = (globalThis as { Auth?: unknown }).Auth;
+    const maybeAuthStore = (globalThis as { authStore?: { set?: (v: unknown) => void } }).authStore;
+    if (typeof maybeAuth !== "function" || typeof maybeAuthStore?.set !== "function") return;
+
+    const AuthCtor = maybeAuth as new (opts: { url: string; realm: string; clientId: string }) => unknown;
+    const auth = new AuthCtor({
       url: "http://localhost/auth",
       realm: "ACL",
       clientId: "acl-frontend",
     });
-    authStore.set(auth);
+    maybeAuthStore.set(auth);
   });
   let headerClass = "z-60 sticky top-0 border-b border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900";
 </script>

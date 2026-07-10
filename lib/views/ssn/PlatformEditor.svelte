@@ -5,8 +5,22 @@
 
   import ResourceHeader from '$lib/views/resource/ResourceHeader.svelte';
   import ResourceDetail from '$lib/views/resource/ResourceDetail.svelte';
+  import { Input } from '$lib/components/ui/input';
 
-  let { platform, systems = $bindable() }: { platform: any, systems: any[] } = $props();
+  let {
+    platform = {
+      title: '',
+      label: '',
+      uri: '',
+      type: [],
+      name: '',
+      description: '',
+      organization: '',
+      location: '',
+      purpose: ''
+    },
+    systems = $bindable()
+  }: { platform?: any, systems: any[] } = $props();
 
   // const platform = writable({
   //   name: "",
