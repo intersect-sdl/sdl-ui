@@ -16,6 +16,27 @@ export default defineWorkspace([
     resolve: {
       conditions: ['browser'],
     },
+    ssr: {
+      noExternal: [],
+    },
+    build: {
+      rollupOptions: {
+        external: [
+          /^@sdl\/rdf(\/.*)?$/,
+          'keycloak-js',
+          /^prosemirror-.*/,
+          'rdflib',
+          'svelte-collapse',
+          'xml2js',
+          'd3',
+          /^d3-.*/,
+          'echarts',
+          /^echarts\/.*/,
+          '@xyflow/svelte',
+          /^@xyflow\/.*/,
+        ],
+      },
+    },
     test: {
       name: 'unit',
       environment: 'jsdom',
