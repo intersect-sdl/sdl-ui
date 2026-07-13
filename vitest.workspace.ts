@@ -16,6 +16,24 @@ export default defineWorkspace([
     resolve: {
       conditions: ['browser'],
     },
+    ssr: {
+      // Allow rdflib and other optional deps to be imported without transformation.
+      // The list matches vite.config.ts build.rollupOptions.external so that
+      // import-analysis doesn't fail during test collection.
+      noExternal: [
+        /^svelte(\/.*)?$/,
+        '@sveltejs/kit',
+        '$app/environment',
+        '$app/state',
+        '$app/navigation',
+        'd3',
+        /^d3-.*/,
+        'echarts',
+        /^echarts\/.*/,
+        '@xyflow/svelte',
+        /^@xyflow\/.*/,
+      ],
+    },
     test: {
       name: 'unit',
       environment: 'jsdom',
