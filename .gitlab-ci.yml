@@ -91,7 +91,7 @@ test:
   image: node:22-slim
   stage: test
   before_script:
-    - *pnpm-install
+    - *pnpm-install-with-optional
   script:
     - pnpm exec vitest run --project=unit
   rules:
