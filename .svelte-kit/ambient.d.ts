@@ -38,9 +38,7 @@
  * The above values will be the same _even if_ different values for `ENVIRONMENT` or `PUBLIC_BASE_URL` are set at runtime, as they are statically replaced in your code with their build time values.
  */
 declare module '$env/static/private' {
-	export const npm_config_dry_run: string;
 	export const TERM_PROGRAM: string;
-	export const npm_config_git_checks: string;
 	export const NODE: string;
 	export const INIT_CWD: string;
 	export const SHELL: string;
@@ -67,12 +65,11 @@ declare module '$env/static/private' {
 	export const npm_execpath: string;
 	export const PAGER: string;
 	export const npm_config__sdl_registry: string;
+	export const PYDEVD_DISABLE_FILE_VALIDATION: string;
 	export const LSCOLORS: string;
 	export const npm_config_frozen_lockfile: string;
 	export const npm_config_verify_deps_before_run: string;
 	export const PATH: string;
-	export const npm_config_access: string;
-	export const npm_config_engine_strict: string;
 	export const npm_package_json: string;
 	export const __CFBundleIdentifier: string;
 	export const USER_ZDOTDIR: string;
@@ -82,21 +79,24 @@ declare module '$env/static/private' {
 	export const npm_lifecycle_event: string;
 	export const LANG: string;
 	export const npm_package_name: string;
+	export const BUNDLED_DEBUGPY_PATH: string;
+	export const PYTHONSTARTUP: string;
 	export const NODE_PATH: string;
 	export const XPC_FLAGS: string;
 	export const VSCODE_GIT_ASKPASS_EXTRA_ARGS: string;
-	export const npm_config_node_linker: string;
 	export const GIT_MERGE_AUTOEDIT: string;
 	export const npm_package_engines_node: string;
 	export const npm_config_node_gyp: string;
 	export const XPC_SERVICE_NAME: string;
 	export const npm_package_version: string;
 	export const pnpm_config_verify_deps_before_run: string;
+	export const VSCODE_DEBUGPY_ADAPTER_ENDPOINTS: string;
 	export const VSCODE_INJECTION: string;
 	export const HOME: string;
 	export const SHLVL: string;
 	export const MCP_FILESYSTEM_ROOT: string;
 	export const VSCODE_GIT_ASKPASS_MAIN: string;
+	export const PYTHON_BASIC_REPL: string;
 	export const HOMEBREW_PREFIX: string;
 	export const LOGNAME: string;
 	export const LESS: string;
@@ -202,9 +202,7 @@ declare module '$env/static/public' {
  */
 declare module '$env/dynamic/private' {
 	export const env: {
-		npm_config_dry_run: string;
 		TERM_PROGRAM: string;
-		npm_config_git_checks: string;
 		NODE: string;
 		INIT_CWD: string;
 		SHELL: string;
@@ -231,12 +229,11 @@ declare module '$env/dynamic/private' {
 		npm_execpath: string;
 		PAGER: string;
 		npm_config__sdl_registry: string;
+		PYDEVD_DISABLE_FILE_VALIDATION: string;
 		LSCOLORS: string;
 		npm_config_frozen_lockfile: string;
 		npm_config_verify_deps_before_run: string;
 		PATH: string;
-		npm_config_access: string;
-		npm_config_engine_strict: string;
 		npm_package_json: string;
 		__CFBundleIdentifier: string;
 		USER_ZDOTDIR: string;
@@ -246,21 +243,24 @@ declare module '$env/dynamic/private' {
 		npm_lifecycle_event: string;
 		LANG: string;
 		npm_package_name: string;
+		BUNDLED_DEBUGPY_PATH: string;
+		PYTHONSTARTUP: string;
 		NODE_PATH: string;
 		XPC_FLAGS: string;
 		VSCODE_GIT_ASKPASS_EXTRA_ARGS: string;
-		npm_config_node_linker: string;
 		GIT_MERGE_AUTOEDIT: string;
 		npm_package_engines_node: string;
 		npm_config_node_gyp: string;
 		XPC_SERVICE_NAME: string;
 		npm_package_version: string;
 		pnpm_config_verify_deps_before_run: string;
+		VSCODE_DEBUGPY_ADAPTER_ENDPOINTS: string;
 		VSCODE_INJECTION: string;
 		HOME: string;
 		SHLVL: string;
 		MCP_FILESYSTEM_ROOT: string;
 		VSCODE_GIT_ASKPASS_MAIN: string;
+		PYTHON_BASIC_REPL: string;
 		HOMEBREW_PREFIX: string;
 		LOGNAME: string;
 		LESS: string;
